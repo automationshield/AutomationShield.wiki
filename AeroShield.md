@@ -15,7 +15,9 @@
 
 
 # <a name="intro"/>Introduction
-The AeroShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of the AeroShield consists of a small motor, mounted to the end of a pendulum, which has a Hall-effect rotational encoder with a magnet connected to it. The pendulum and the rotational encoder are supported by 3D printed parts. The goal is to control the angle of inclination of the pendulum by changing the lift created by the motor. The user may regulate motor thrust manually—using a potentiometer, or automatically by switching to pre-programmed trajectory. 
+The AeroShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. 
+
+The AeroShield is based on an Arduino development board with a standard R3 pinout. The device itself is then built on top of a custom PCB with the rest of the electronic and mechanical components attached to it. The pendulum consists of a vertical and a horizontal carbon rod, connected with a 3D-printed elbow. The small coreless DC motor, commonly used for miniature drones, with a propeller, is mounted to the end of a pendulum through a 3D-printed motor connector. The rotating part of the pendulum is seated between two plastic bearings with a magnet attached to it in a 3D-printed holder. As the sensor, a Hall-effect rotational encoder is located behind the ball bearing in the axis of its rotational movement on a custom breakout PCB. The whole assembly is connected to the 3D-printed main body mounted on the PCB. The device represents a simple SISO system, where the goal is to control the angle of inclination of the pendulum by changing the lift created by the motor. The user may regulate motor thrust manually—using a potentiometer, or automatically by switching to pre-programmed trajectory. 
 
 <img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/AeroShield.png" width="700"> 
 
