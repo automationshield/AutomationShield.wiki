@@ -33,33 +33,24 @@ The 3D printed parts — the main body, elbow, motor holder and magnet holder �
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the 
-
-`AeroShield.begin();`
-
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the<br/> 
+`AeroShield.begin();`<br/>
 method launching the I2C interface and starting the magnetic encoder itself. This method also provides information about the sensor's functionality by detecting the magnet and printing to the serial port whether the magnet can be sensed or not. 
-After initializing the shield, the calibration procedure is called by 
-
-`AeroShield.calibrate();`
-
+After initializing the shield, the calibration procedure is called by <br/>
+`AeroShield.calibrate();`<br/>
 which reads the minimal and maximal angle of the pendulum and maps these values correspondingly to percentages (0-100%) or degrees (0-360°). After calibration, the minimal angle value is stored in the form of a global variable `startAngle` for later use.
 
 ### Output
-The angular displacement of the pendulum is read by 
-
-`y=AeroShield.sensorRead();` returning the raw angle reading, which is then mapped to an angle value in the range of 0-360°.
-
-The current drawn by the motor is read by 
-
+The angular displacement of the pendulum is read by <br/>
+`y=AeroShield.sensorRead();` returning the raw angle reading, which is then mapped to an angle value in the range of 0-360°.<br/>
+The current drawn by the motor is read by <br/>
 `y=AeroShield.readCurrent();` which provides an averaged current reading in the form of a floating point number.
 
 ### Input
-By supplying the input `u` in the range of 0-100% to the 
-
+By supplying the input `u` in the range of 0-100% to the <br/>
 `AeroShield.actuatorWrite(u);` method, the user can control the speed of the motor. This method also constrains the output value to avoid overflow and maps the input to an 8-bit PWM integer. The output of this method is then sent to the Arduino pin D5, which is used to deliver the PWM signal to the PCB circuitry.
 
-Finally, a reference angle set by the user is acquired from the potentiometer by calling 
-
+Finally, a reference angle set by the user is acquired from the potentiometer by calling <br/>
 `r=AeroShield.referenceRead();` which returns the position of the potentiometer runner as a floating point scaled to 0-100%.
 
 <img src="ttps://user-images.githubusercontent.com/92367957/171638842-b0134654-f1c3-43b4-a338-6470c7ce974f.png" width="600"> 
