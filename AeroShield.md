@@ -26,7 +26,9 @@ The AeroShield is based on an Arduino development board with a standard R3 pinou
 Note, that in the assembly, four parts are 3D printed as shown in the picture below (from left to right): the main body, pendulum connectors, motor holder and a magnet holder. At the moment new model of the pendulum body is being designed. Feel free to download the ready-to-print 
 [parts](https://github.com/gergelytakacs/AutomationShield/files/8824121/AeroShield_readyToPrint.zip).
 
-  <img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/3DAero.png" width="600">
+  <img align="right" src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/3DAero.png" width="400">
+
+
 
 
 
