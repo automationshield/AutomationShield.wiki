@@ -44,46 +44,27 @@ After initializing the shield, the calibration procedure is called by
 
 which reads the minimal and maximal angle of the pendulum and maps these values correspondingly to percentages (0-100%) or degrees (0-360°). After calibration, the minimal angle value is stored in the form of a global variable `startAngle` for later use.
 
+### Output
 The angular displacement of the pendulum is read by 
 
-`y=AeroShield.sensorRead();` 
-
-returning the raw angle reading, which is then mapped to an angle value in the range of 0-360°.
+`y=AeroShield.sensorRead();` returning the raw angle reading, which is then mapped to an angle value in the range of 0-360°.
 
 The current drawn by the motor is read by 
 
-`y=AeroShield.readCurrent();` 
+`y=AeroShield.readCurrent();` which provides an averaged current reading in the form of a floating point number.
 
-which provides an averaged current reading in the form of a floating point number.
-
+### Input
 By supplying the input `u` in the range of 0-100% to the 
 
-`AeroShield.actuatorWrite(u);` 
-
-method, the user can control the speed of the motor. This method also constrains the output value to avoid overflow and maps the input to an 8-bit PWM integer. The output of this method is then sent to the Arduino pin D5, which is used to deliver the PWM signal to the PCB circuitry.
+`AeroShield.actuatorWrite(u);` method, the user can control the speed of the motor. This method also constrains the output value to avoid overflow and maps the input to an 8-bit PWM integer. The output of this method is then sent to the Arduino pin D5, which is used to deliver the PWM signal to the PCB circuitry.
 
 Finally, a reference angle set by the user is acquired from the potentiometer by calling 
 
-`r=AeroShield.referenceRead();` 
+`r=AeroShield.referenceRead();` which returns the position of the potentiometer runner as a floating point scaled to 0-100%.
 
-which returns the position of the potentiometer runner as a floating point scaled to 0-100%.
 <img src="ttps://user-images.githubusercontent.com/92367957/171638842-b0134654-f1c3-43b4-a338-6470c7ce974f.png" width="600"> 
 
-The following subsections describe the methods used to access the input and outputs of the AeroShield. Note, that before you begin an experiment you must initialize the hardware by calling `AeroShield.begin();`, which launches the I2C interface and check if rotational encoder detects magnet needed for angle reading.
 
-The rotational encoder provides angle readings in the form of a 12-bit unsigned integer, but for the ease of interpretation the output should be scaled to the range of 0–360°. Nevertheless, in some cases such as displaying runs on the Serial Plotter, scaling to the range of 0-100% is better for uniform scaling across all variables. 
-
-After initializing the shield, the calibration procedure is called by `AeroShield.calibration();`, which reads the minimal and maximal angle and maps these values correspondingly to percentage [0-100%] / or angle [0-360°]. After calibration, the minimal angle value is stored in the form of global variable `startAngle` for later use.
-
-### Output
-The angle of the pendulum is read by `y=AeroShield.getRawAngle();` returning the raw angle, which is then converted into an angle reading in the range of 0-360 [°] by a mapping function. 
-
-The current drawn by the motor is read by `y=AeroShield.currentMeasure();` which provides an averaged current reading in the form of a floating point number.  
-
-### Input
-By choosing the method of supplying the input power `u` in the range of 0–100 [%] to the `AeroShield.actuatorWrite(u);` method, the user can control the motor speed. This method also constrains the output value to avoid overflow and maps the input to a 8-bit PWM integer. The output of this method is then sent to the Arduino pin `D5`, which can deliver PWM signal to the PCB circuitry.
-
-The reference set by the user is acquired from the potentiometer by calling `r=AeroShield.referenceRead();` returning the position of the potentiometer runner as a floating point scaled to 0–100 [%].
 
 ## <a name="matlab"/>MATLAB API
 If you cannot program in C/C++ just yet, you may want to try out the MATLAB API for the AeroShield that enables to access the hardware through the [MATLAB](https://www.mathworks.com/downloads/) command line and scripts. It utilizes the [MATLAB Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/47522-matlab-support-package-for-arduino-hardware) which enables communication between the Arduino prototyping platform and the development computer.
