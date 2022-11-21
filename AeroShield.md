@@ -33,7 +33,12 @@ The 3D printed parts — the main body, elbow, motor holder and magnet holder �
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the AeroShield is included in the `AeroShield.h` header, which contains the `AeroClass` class that is constructed by default as the `AeroShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the 
+`AeroShield.begin();`
+method launching the I2C interface and starting the magnetic encoder itself. This method also provides information about the sensor's functionality by detecting the magnet and printing to the serial port whether the magnet can be sensed or not. 
+After initializing the shield, the calibration procedure is called by 
+`AeroShield.calibrate();`
+which reads the minimal and maximal angle of the pendulum and maps these values correspondingly to percentages (0-100%) or degrees (0-360°). After calibration, the minimal angle value is stored in the form of a global variable `startAngle` for later use.
 
 The summary of basic functions and the illustration below should get you started quickly:
 * Output - (°)(Hall effect sensor): `AeroShield.getRawAngle();`
