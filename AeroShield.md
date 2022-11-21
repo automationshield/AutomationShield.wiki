@@ -17,7 +17,7 @@
 # <a name="intro"/>Introduction
 The AeroShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of the AeroShield consists of a small motor, mounted to the end of a pendulum, which has a Hall-effect rotational encoder with a magnet connected to it. The pendulum and the rotational encoder are supported by 3D printed parts. The goal is to control the angle of inclination of the pendulum by changing the lift created by the motor. The user may regulate motor thrust manually—using a potentiometer, or automatically by switching to pre-programmed trajectory. 
 
-<img src="https://user-images.githubusercontent.com/92367957/171638147-279e70b0-1642-45a5-920b-348eecb4beaa.png" width="700"> 
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/AeroShield.png" width="700"> 
 
 Note, that in the assembly, four parts are 3D printed as shown in the picture below (from left to right): main body, pendulum connectors, motor holder and a magnet holder. At the moment new model of the pendulum body is being designed. Feel free to download the ready-to-print [parts](https://github.com/gergelytakacs/AutomationShield/files/8824121/AeroShield_readyToPrint.zip).
 
