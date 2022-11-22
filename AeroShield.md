@@ -79,7 +79,7 @@ All necessary functions of the AeroShield are built into separate blocks availab
 
 The Simulink API custom library retains the naming convention and features for individual input and output blocks (`Reference Read`, `Actuator Write` and `Angle Read`) and a comprehensive block representing the entire device is also available ('AeroShield').
 
-<img src="https://user-images.githubusercontent.com/92367957/171639001-bba37b57-6afa-4d0d-bcef-b3ea8200cc1c.png" width="700"> 
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/simulinkblocks.svg" width="700">
 
 In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Simulink](https://www.mathworks.com/downloads/) is transcribed into C/C++, then compiled to machine code and uploaded to the microcontroller unit (MCU). In other words, code is run directly on the microcontroller. Simulink not only transcribes the block schemes for hardware, it also maintains the connection between the development computer and MCU. This way controllers can be fine-tuned in a live session, or data may be displayed and logged conveniently.
 
@@ -116,8 +116,7 @@ The AeroShield is an open hardware product, you are free to make your own device
 ## <a name="circuit"/>Circuit design
 The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the AeroShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
 
-<img src="https://user-images.githubusercontent.com/92367957/171639482-76d44b0d-d292-423b-b7ea-9a3373c14964.png" width="1000">
-<img src="https://user-images.githubusercontent.com/92367957/171639491-3f31cbec-a0a8-47e6-ab4e-c3e83c8130a2.png" width="500">
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/scheme.svg" width="700">
 
 The motor **M1** is powered by an N-channel MOSFET **Q1**, and driven by the D5 PWM capable microcontroller pin through an 100Ω current limiting resistor **R8**. Floating states are handled by a 10 kΩ pull-down resistor **R9**, while a diode **D1** ensures back electromotive-force (EMF) protection. A motor is connected to the connector **M1**. Since the motor requires 12 V and more current than the USB-powered Arduino can handle, a separate wall adapter power supply is required to operate the device. 
 
