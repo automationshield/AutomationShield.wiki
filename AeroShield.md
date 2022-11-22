@@ -115,9 +115,11 @@ $ml^2\ddot{\theta}(t) = -mgl\sin\theta(t) - b\dot{\theta}(t) + lT(t)$,
 
 where $m$ and $l$ denote the pendulum's mass and length, respectively, $g$ denotes the gravitational acceleration, and $b$ is the coefficient of viscous damping in the rotary bearing joint. 
 
-The worked example \code{AeroShield_Ident_Greybox.m} takes the experimental data and searches for the unknown parameters of the first-principle model \eqref{eq:ident2}. First, an initial guess of the system model is created based on assumed parameter values and model structure. The input-output data for system identification were obtained by applying an amplitude-modulated pseudo-random binary sequence (APRBS) excitation signal. The unknown parameters are then found by a grey-box estimation procedure utilizing an appropriate search method implemented in MATLAB\textquotesingle{s} System Identification Toolbox. The resulting models provide a very good match to the measured data (from 63\% to 80\% fit) as indicated in Fig.~\ref{fig:comparison}. The estimated parameters and their units are listed in Tab.~\ref{tab:parameters}.
+The worked example `AeroShield_Ident_Greybox.m` <!--LINK-->takes the experimental data and searches for the unknown parameters of the first-principle model based on the linearized state-space representation of the aforementioned ODE. 
+The input-output data for system identification were obtained by applying an amplitude-modulated pseudo-random binary sequence (APRBS) excitation signal. The unknown parameters are then found by a grey-box estimation procedure utilizing an appropriate search method implemented in MATLAB's System Identification Toolbox. The resulting models provide a very good match to the measured data as indicated in the figure below. 
 
-Note that in terms of modelling and system identification, it is also possible to take into account the current draw of the motor. Although the hardware enables it, we did not exploit the current measurement in the model itself in order to keep it SISO and the identification procedure as simple as possible. Needless to say, we are also open to any contribution in terms of a more accurate model and more complex system identification examples.
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/identification.svg" width="700">
+
 --->
 # <a name="hardware"/>Detailed hardware description
 The AeroShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
