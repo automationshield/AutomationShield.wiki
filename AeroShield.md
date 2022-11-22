@@ -94,7 +94,7 @@ Let us start with PID control, since it most certainly forms an important part o
 
 Another example demonstrates the state-feedback control, in particular a linear-quadratic regulator (LQR). To design it, we used the state-space model obtained from the identification example, linearized around the angle of 45°. The controller was implemented using Simulink API, assuming calculation of angular velocity from position measurements via a finite difference method. The resulting control performance is beyond sufficient. As shown in figure below, the linear controller copes well with tracking reference output signal ranging from 20° to 75°, i.e. even far from the linearization point of the model itself.
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldLQ.svg" width="700">
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldLQR.svg" width="700">
 
 ## <a name="identification"/>System identification
 
