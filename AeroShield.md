@@ -115,7 +115,7 @@ $ml^2\ddot{\theta}(t) = -mgl\sin\theta(t) - b\dot{\theta}(t) + lT(t)$,
 
 where $m$ and $l$ denote the pendulum's mass and length, respectively, $g$ denotes the gravitational acceleration, and $b$ is the coefficient of viscous damping in the rotary bearing joint. 
 
-The worked example `AeroShield_Ident_Greybox.m` <!--LINK-->takes the experimental data and searches for the unknown parameters of the first-principle model based on the linearized state-space representation of the aforementioned ODE. 
+The worked example `AeroShield_Ident_Greybox.m` <!--LINK-->takes the experimental data and searches for the unknown parameters of the first-principle model based on both, nonlinear and linearized and state-space representation of the aforementioned ODE. 
 The input-output data for system identification were obtained by applying an amplitude-modulated pseudo-random binary sequence (APRBS) excitation signal. The unknown parameters are then found by a grey-box estimation procedure utilizing an appropriate search method implemented in MATLAB's System Identification Toolbox. The resulting models provide a very good match to the measured data as indicated in the figure below. 
 
 <img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/identification.svg" width="700">
@@ -166,6 +166,42 @@ To make an AeroShield either on a PCB or on a breadboard you will need the follo
 | -         | PCB shield          | JLCPCB                   | 1     |   
 | -         | PCB brakout         | JLCPCB                   | 1     | 
 | -         | Nuts                | M4                       | 4     |
+
+
+| part      | name                | Type/Value/Note          | PCS   |
+|---------- |-------------------- |--------------------------|-------|
+|(b),(e)|PCB (shield + breakout)|FR4, 2 layer, \SI{1.6}{\milli\metre} thick|2|
+|(k),M1 |Motor |High-speed DC coreless motor \SI{7}{\milli\metre}$\times$\SI{16}{\milli\metre}, \SI{3.7}{\volt}, \SI{5000}{\per\minute}, \SI{1}{\milli\metre} shaft|1|
+|(l)  	|Propeller| 4-blade propeller with \diameter\SI{30}{\milli\metre}, bundled with the motor|1|
+|AS1 	|Magnetic encoder | AS5600, 12-bit on-axis magnetic rotary position sensor|1|
+|(d)  	|Disc magnet| \diameter\SI{6}{\milli\metre}, \SI{2.5}{\milli\metre} thick|1|
+|(f)  	|Plastic ball bearings | IGUS BB-694-B180-30-ES|2|
+|(g)  	|Carbon rod|\SI{70}{\milli\metre} long, circular cross-section \diameter\SI{4}{\milli\metre}$\times$\diameter\SI{3}{\milli\metre}, \SI{1}{\metre} |0.07|
+|(i)  	|Carbon rod|\SI{100}{\milli\metre}, square cross-section ,\SI{4}{\milli\metre}$\times$\SI{3}{\milli\metre}, \SI{1}{\metre} |0.1|
+|(c),(d),(h),(j) |3D printed parts|3D printed, \SI{49}{\gram} of PETG filament, print time of 5:37\,\si{hour} |4|
+|U1   |Buck converter|TPS56339, \SI{3}{\ampere} output synchronous buck converter|1|
+|U2   |Current sensor|INA169, high-side, unipolar, current shunt monitor|1|
+|POT1 |Potentiometer|\SI{10}{\kilo\ohm} ca14|1|
+|     |Turning knob|\SI{5}{\milli\metre}$\times$\SI{18.7}{\milli\metre}, e.g. ACP 14187-NE|1|
+|Q1   |MOSFET|PMW45EN2, \SI{30}{\volt}, N-channel trench MOSFET, SOT23 |1|
+|R1   |Resistor|\SI{30}{\ohm}, 5\%, SMD, 0805 |1|
+|R2   |Resistor|\SI{40}{\kilo\ohm}, 1\% SMD, 0805|1|
+|R3,R5,R9 |Resistor|\SI{10}{\kilo\ohm}, 1\% SMD, 0805|3|
+|R4   |Resistor|\SI{100}{\milli\ohm}, 1\%,  shunt resistor, SMD, 0805 |1|
+|R6,R7 |Resistor|\SI{4.7}{\kilo\ohm}, 5\%, SMD, 0805 |2|
+|R8   |Resistor|\SI{100}{\ohm}, 5\%, SMD, 0805|1|
+|C1,C2,C4,C1B |Capacitor|\SI{0.1}{\micro\farad}, SMD, 0805 |4|
+|C3   |Capacitor|\SI{22}{\micro\farad},50V, SMD, 0805 |1|
+|C2B  |Capacitor|\SI{10}{\micro\farad}, SMD, 0805 |1|
+|D1   |Diode|1N4001 DO-214, \SI{50}{\volt}, \SI{1}{\ampere}|1|
+|J1   |Connector (sensor)|FFC, \SI{0.5}{\milli\metre}, 4-pin|2|
+|     |FFC cable (sensor)|4-pin, min \SI{15}{\centi\metre}|1|
+|L1   |Inductor|\SI{10}{\micro\henry}, SPM6530T-100M-HZ|1|
+|     |Connector (motor)|2$\times$1\,pin, 0.1" pitch|1|
+|     |Jumper cable (motor)| min. \SI{35}{\centi\metre}|1|
+|     |Header (motor)|2×1pin, 0.1" pitch|1|
+|     |Screws|DIN 912, 4\,pcs. M3$\times$40, 4\,pcs. M4$\times$15|8|
+|     |Nuts|DIN 934, M4 |4|
 
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $25 excluding labor, postage and soldering material.
 
