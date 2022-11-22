@@ -167,7 +167,7 @@ To make an AeroShield either on a PCB or on a breadboard you will need the follo
 | -         | PCB brakout         | JLCPCB                   | 1     | 
 | -         | Nuts                | M4                       | 4     |
 
-
+<!---
 | part      | name                | Type/Value/Note          | PCS   |
 |---------- |-------------------- |--------------------------|-------|
 |(b),(e)|PCB (shield + breakout)|FR4, 2 layer, \SI{1.6}{\milli\metre} thick|2|
@@ -202,7 +202,7 @@ To make an AeroShield either on a PCB or on a breadboard you will need the follo
 |     |Header (motor)|2×1pin, 0.1" pitch|1|
 |     |Screws|DIN 912, 4\,pcs. M3$\times$40, 4\,pcs. M4$\times$15|8|
 |     |Nuts|DIN 934, M4 |4|
-
+--->
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $25 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
