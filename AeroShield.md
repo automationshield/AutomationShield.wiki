@@ -86,26 +86,15 @@ In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Si
 # <a name="examples"/>Examples
 
 ## <a name="control"/>Feedback control
-As a start, you may want to experiment with a closed-loop control of the pendulum position by the proportional–integral–derivative controller (PID) algorithm.
+The following sample examples were implemented in both Arduino IDE and Simulink API. The implementation in C/C++ uses the interrupt-driven sampling subsystem of the AutomationShield library. The same experiment can be conveniently launched from MATLAB and Simulink as well. The MATLAB API shall be used mainly for didactic and simulation purposes, but we do not recommend using it for research, since the computing of the control action is performed by the PC, hence the real-time execution of the instructions cannot be guaranteed. On the other hand, Simulink offers straightforward building of control loops using preprogrammed Simulink blocks. Using the Arduino IDE or Simulink API, the progress of the experiments can be followed in real-time through the Serial Plotter or a Scope block, respectively, or can be logged in MATLAB. 
 
-The implementation of PID control in C/C++ is demonstrated by an [example](https://github.com/gergelytakacs/AutomationShield/tree/master/examples/AeroShield/AeroShield_PID), which makes use of the interrupt-driven sampling subsystem of the AutomationShield library, and also its built-in input-saturated absolute-form PID method with integral windup handling by clamping. The progress of the experiments can be followed in real time through the Serial Plotter of the Arduino IDE or logged in MATLAB.
+Let us start with PID control, since it most certainly forms an important part of any fundamental control course. The discrete PID controller assumed in this demonstration was hand-tuned. The figure below shows the result of its real-time implementation in Arduino IDE with the help of API, plotted in MATLAB. The aeropendulum tracks the desired angle reference, set manually using the potentiometer, swiftly and accurately. The example uses the PID framework from Automation-Shield to aid the learning progress of beginners even more.
 
-<img src="https://user-images.githubusercontent.com/92367957/171639090-781734d4-438f-466d-b430-7e3adf701234.png" width="880">
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldPID.svg" width="700">
 
-The same experiment can be conveniently launched from the MATLAB API as well, see the [worked example](https://github.com/gergelytakacs/AutomationShield/tree/master/matlab/examples/AeroShield/AeroShield_PID). Sampling and computing the control decision is performed by the PC, while the Arduino only acts as an I/O interface. The response shown in the figure below demonstrates that a consistent closed-loop behavior is expected even when resorting to MATLAB script.
+Another example demonstrates the state-feedback control, in particular a linear-quadratic regulator (LQR). To design it, we used the state-space model obtained from the identification example, linearized around the angle of 45°. The controller was implemented using Simulink API, assuming calculation of angular velocity from position measurements via a finite difference method. The resulting control performance is beyond sufficient. As shown in figure below, the linear controller copes well with tracking reference output signal ranging from 20° to 75°, i.e. even far from the linearization point of the model itself.
 
-<img src="https://user-images.githubusercontent.com/92367957/171639180-b17c29bc-edc4-48cf-8228-c28b855f9c2e.png" width="650">
-
-The same feedback control loop can be built even easier using the Simulink API. Shown below is the full [block scheme](https://github.com/gergelytakacs/AutomationShield/tree/master/simulink/examples/AeroShield/AeroShield_PID) for discrete saturated PID control of the process. You only need to select the 'AeroShield' block from the API library to implement the input/output of the hardware and the 'Reference read' block to choose between manual or automatc trajectory. Other blocks, such as the 'Discrete PID Controller', can be readily selected from the Simulink's default library.
-
-<img src="https://user-images.githubusercontent.com/92367957/171639290-d30a36b3-cd82-4ed0-8f8b-772fb00eef3c.png" width="700">
-
-After selecting the External mode, the block scheme is transcribed into C/C++ code, which is then compiled to AVR-specific machine code and downloaded to the MCU. The application runs stand-alone on the MCU while providing basic interaction with the host PC. You may use switches, sliders and knobs to select reference levels and inspect the response live using a 'Scope'.
-
-<img src="https://user-images.githubusercontent.com/92367957/171639370-39933777-311f-4904-90c6-7de18f0c332f.png" width="700">
-
-Note that the provided MATLAB and Simulink APIs enable to exploit full high-level mathematic power of MATLAB in order to create and test more complex estimation and control algorithms. 
-
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldLQ.svg" width="700">
 
 ## <a name="identification"/>System identification
 
