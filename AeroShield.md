@@ -133,64 +133,39 @@ To make an AeroShield either on a PCB or on a breadboard you will need the follo
 
 | part      | name                | Type/Value/Note          | PCS   |
 |---------- |-------------------- |--------------------------|-------|
-| C1-4 +2   | Capacitor           | SMD, sot23               | 6     |
-| D1        | Diod                | 1N400IG                  | 1     | 
-| J1        | FFC connector       | FFC 4pin                 | 2     | 
-| L1        | Coil                | IND1210                  | 1     | 
-| M1        | Motor connector     | JST-XH 2,54              | 1     |  
-| M1        | Motor               | Howellp 7x20mm Motor     | 1     | 
-| POT1      | Potentiometer       | CA14                     | 1     | 
-| Q1        | Mosfet              | pmv45en2                 | 1     | 
-| R1-9      | Resistor            | SMD, sot23               | 9     |  
-| U1        | Buck converter      | TPS56339                 | 1     |  
-| U2        | Shunt monitor       | INA169/NA                | 1     | 
-| U3        | Hall sensor         | AS5600                   | 1     |
-| -         | 3D Printed parts    | Body, connectors         | 4     |
-| -         | Ball bearings       | BB-694-B180-30-ES IGUS   | 2     |
-| -         | FFC cables          | 4 pin, min. length 15cm  | 1     |
-| -         | Motor cables        | min. length 35cm         | 1     | 
-| -         | Bolts               | 4x M3x40 4x M4x15        | 8     | 
-| -         | Carbone tubes       | 2x10cm Øint: 4mm         | 2     | 
-| -         | PCB shield          | JLCPCB                   | 1     |   
-| -         | PCB brakout         | JLCPCB                   | 1     | 
-| -         | Nuts                | M4                       | 4     |
-
-<!---
-| part      | name                | Type/Value/Note          | PCS   |
-|---------- |-------------------- |--------------------------|-------|
-|(b),(e)|PCB (shield + breakout)|FR4, 2 layer, \SI{1.6}{\milli\metre} thick|2|
-|(k),M1 |Motor |High-speed DC coreless motor \SI{7}{\milli\metre}$\times$\SI{16}{\milli\metre}, \SI{3.7}{\volt}, \SI{5000}{\per\minute}, \SI{1}{\milli\metre} shaft|1|
-|(l)  	|Propeller| 4-blade propeller with \diameter\SI{30}{\milli\metre}, bundled with the motor|1|
-|AS1 	|Magnetic encoder | AS5600, 12-bit on-axis magnetic rotary position sensor|1|
-|(d)  	|Disc magnet| \diameter\SI{6}{\milli\metre}, \SI{2.5}{\milli\metre} thick|1|
-|(f)  	|Plastic ball bearings | IGUS BB-694-B180-30-ES|2|
-|(g)  	|Carbon rod|\SI{70}{\milli\metre} long, circular cross-section \diameter\SI{4}{\milli\metre}$\times$\diameter\SI{3}{\milli\metre}, \SI{1}{\metre} |0.07|
-|(i)  	|Carbon rod|\SI{100}{\milli\metre}, square cross-section ,\SI{4}{\milli\metre}$\times$\SI{3}{\milli\metre}, \SI{1}{\metre} |0.1|
-|(c),(d),(h),(j) |3D printed parts|3D printed, \SI{49}{\gram} of PETG filament, print time of 5:37\,\si{hour} |4|
-|U1   |Buck converter|TPS56339, \SI{3}{\ampere} output synchronous buck converter|1|
+|(b),(e) |PCB (shield + breakout)|FR4, 2 layer, 1.6mm thick|2|
+|(k),M1 |Motor |High-speed DC coreless motor  7mm×15mm, 3.7V, 1mm shaft|1|
+|(l)  |Propeller| 4-blade propeller with ∅30mm|1|
+|AS1 |Magnetic encoder | AS5600, 12-bit on-axis magnetic rotary position sensor|1|
+|(d)  |Disc magnet|∅6mm,  2.5mm thick|1|
+|(f)  |Plastic ball bearings | IGUS BB-694-B180-30-ES|2|
+|(g)  |Carbon rod|70mm long, circular cross-section ∅ 4mm ×∅ 3mm, 1m|0.07|
+|(i)  |Carbon rod|100mm, square cross-section, 4mm × 3mm, 1m |0.1|
+|(c),(d),(h),(j) |3D printed parts|3D printed, 49g of PETG filament, print time of 5:37h|4|
+|U1   |Buck converter|TPS56339, 3A output synchronous buck converter|1|
 |U2   |Current sensor|INA169, high-side, unipolar, current shunt monitor|1|
-|POT1 |Potentiometer|\SI{10}{\kilo\ohm} ca14|1|
-|     |Turning knob|\SI{5}{\milli\metre}$\times$\SI{18.7}{\milli\metre}, e.g. ACP 14187-NE|1|
-|Q1   |MOSFET|PMW45EN2, \SI{30}{\volt}, N-channel trench MOSFET, SOT23 |1|
-|R1   |Resistor|\SI{30}{\ohm}, 5\%, SMD, 0805 |1|
-|R2   |Resistor|\SI{40}{\kilo\ohm}, 1\% SMD, 0805|1|
-|R3,R5,R9 |Resistor|\SI{10}{\kilo\ohm}, 1\% SMD, 0805|3|
-|R4   |Resistor|\SI{100}{\milli\ohm}, 1\%,  shunt resistor, SMD, 0805 |1|
-|R6,R7 |Resistor|\SI{4.7}{\kilo\ohm}, 5\%, SMD, 0805 |2|
-|R8   |Resistor|\SI{100}{\ohm}, 5\%, SMD, 0805|1|
-|C1,C2,C4,C1B |Capacitor|\SI{0.1}{\micro\farad}, SMD, 0805 |4|
-|C3   |Capacitor|\SI{22}{\micro\farad},50V, SMD, 0805 |1|
-|C2B  |Capacitor|\SI{10}{\micro\farad}, SMD, 0805 |1|
-|D1   |Diode|1N4001 DO-214, \SI{50}{\volt}, \SI{1}{\ampere}|1|
-|J1   |Connector (sensor)|FFC, \SI{0.5}{\milli\metre}, 4-pin|2|
-|     |FFC cable (sensor)|4-pin, min \SI{15}{\centi\metre}|1|
-|L1   |Inductor|\SI{10}{\micro\henry}, SPM6530T-100M-HZ|1|
-|     |Connector (motor)|2$\times$1\,pin, 0.1" pitch|1|
-|     |Jumper cable (motor)| min. \SI{35}{\centi\metre}|1|
+|POT1 |Potentiometer|10kΩ ca14|1|
+|     |Turning knob|5mm×18.7mm, e.g. ACP 14187-NE|1|
+|Q1   |MOSFET|PMW45EN2, 30V, N-channel trench MOSFET, SOT23 |1|
+|R1   |Resistor|30Ω, 5%, SMD, 0805 |1|
+|R2   |Resistor|40kΩ, 1% SMD, 0805|1|
+|R3,R5,R9 |Resistor|10kΩ, 1% SMD, 0805|3|
+|R4   |Resistor|100mΩ, 1%,  shunt resistor, SMD, 0805 |1|
+|R6,R7 |Resistor|4.7kΩ, 5%, SMD, 0805 |2|
+|R8   |Resistor|100Ω, 5%, SMD, 0805|1|
+|C1,C2,C4,C1B |Capacitor|0.1µF, SMD, 0805 |4|
+|C3   |Capacitor|22µF,50V, SMD, 0805 |1|
+|C2B  |Capacitor|10µF, SMD, 0805 |1|
+|D1   |Diode|1N4001 DO-214, 50V, 1A|1|
+|J1   |Connector (sensor)|FFC, 0.5mm, 4-pin|2|
+|     |FFC cable (sensor)|4-pin, min 15cm|1|
+|L1   |Inductor|10µH, SPM6530T-100M-HZ|1|
+|     |Connector (motor)|2×1pin, 0.1" pitch|1|
+|     |Jumper cable (motor)| min. 35cm|1|
 |     |Header (motor)|2×1pin, 0.1" pitch|1|
-|     |Screws|DIN 912, 4\,pcs. M3$\times$40, 4\,pcs. M4$\times$15|8|
+|     |Screws|DIN 912, 4pcs. M3×40, 4pcs. M4×15|8|
 |     |Nuts|DIN 934, M4 |4|
---->
+
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $25 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
