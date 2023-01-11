@@ -16,7 +16,7 @@ Currently the reference designs of these shields are available:
 * [MagnetoShield](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoShield)  - a magnetic levitation feedback  experiment
 * [FloatShield](https://github.com/gergelytakacs/AutomationShield/wiki/FloatShield) - a floating ball feedback experiment
 * [HeatShield](https://github.com/gergelytakacs/AutomationShield/wiki/HeatShield)  - a thermal system feedback experiment
-* [MotoShield](https://github.com/gergelytakacs/AutomationShield/wiki/MotoShield) - motor speed and position feedback experiment
+* [MotoShield](https://github.com/gergelytakacs/AutomationShield/wiki/MotoShield-R2) - motor speed and position feedback experiment
 * [OptoShield](https://github.com/gergelytakacs/AutomationShield/wiki/OptoShield) - a low cost optical feedback experiment
 * [LinkShield](https://github.com/gergelytakacs/AutomationShield/wiki/LinkShield) - a rotational link feedback experiment
 * [AeroShield](https://github.com/gergelytakacs/AutomationShield/wiki/AeroShield) - motor speed and angle feedback experiment
