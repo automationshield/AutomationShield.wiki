@@ -92,12 +92,12 @@ The library implements the following feedback control concepts in real-time hard
 | MagnetoShield  |✅       |✅              |✅    |✅    |✅    |✅    | ✅     | ✅         |
 | FloatShield    |✅       |✅              |✅    |✅    |✅    |      | ✅     |             |
 | BOBShield      |✅       |✅              |✅    |✅    |       |      |        |             |
-| LinkShield     |✅       |✅              |✅ᵝ   | ✅    |      |       | ✅        |             |
+| LinkShield     |✅       |✅              |✅ᵝ   | ✅    |      |✅     | ✅        |             |
 | MotoShield     |✅       |✅              |✅    |       |      |       |        |             | 
 | PressureShield |          |✅              |✅    |✅ᵞ    |      |       |        |             |
-| HeatShield     | ✅      |✅              |✅    |       |      |       |        |             |
+| HeatShield     |✅       |✅              |✅    |       |      |       |        |             |
 | OptoShield     |          |✅             |✅    |       |      |       |        |             |
-| AeroShield     |          |                |✅    |       |      |       |        |             |
+| AeroShield     |✅        |✅             |✅    |✅     |      |       |        |             |
 | FurutaShield    |          |                |       |       |      |       |        |             |             
 | TugShield      |       
 | TempShield     |          |                |       |       |      |       |        |             |    
