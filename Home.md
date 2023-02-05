@@ -94,7 +94,7 @@ The library implements the following feedback control concepts in real-time hard
 | BOBShield      |✅       |✅              |✅    |✅    |       |      |        |             |
 | LinkShield     |✅       |✅              |✅ᵝ   | ✅    |      |✅     | ✅        |             |
 | MotoShield     |✅       |✅              |✅    |       |      |       |        |             | 
-| PressureShield |          |✅              |✅    |✅ᵞ    |      |       |        |             |
+| PressureShield |          |✅              |✅    |✅    |      |       |        |             |
 | HeatShield     |✅       |✅              |✅    |       |      |       |        |             |
 | OptoShield     |          |✅             |✅    |       |      |       |        |             |
 | AeroShield     |✅        |✅             |✅    |✅     |      |       |        |             |
