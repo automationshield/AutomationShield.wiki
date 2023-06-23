@@ -63,6 +63,7 @@ tlaku v nádobe (PressureShield: A miniature device to control the pressure in a
 
 6. Ján Boldocký: [MotoShield: Miniatúrne didaktické zariadenie pre riadenie jednosmerného motora (MotoShield: A Miniature Didactic Device for DC Motor Control, in Slovak Language)](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Boldocky2022.pdf). Master's thesis. Institute of Automation, Measurement and Applied Informatics of the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava, Bratislava, Slovakia. June 2022. Supervisor: Martin Gulan. Thesis ID: SjF-5226-92875
 
+7. Martin Vríčan: [LinkShield: Miniatúrne didaktické zariadenie na aktívne tlmenie vibrácií“ (LinkShield: Miniaturized didactic device for active vibration control, in Slovak Language)](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Vrican2023.pdf). Master's thesis. Institute of Automation, Measurement and Applied Informatics of the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava, Bratislava, Slovakia. June 2022. Supervisor: Martin Gulan. Thesis ID: SjF-16754-87701
 
 ### Bachelor's theses
 
@@ -81,6 +82,8 @@ tlaku v nádobe (PressureShield: A miniature device to control the pressure in a
 6. Peter Tibenský: [AeroShield: Miniatúrny experimentálny modul aerokyvadla (AeroShield: Miniature experimental module of an aeropendulum, in Slovak Language)](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Tibensky2022.pdf). Bachelor's thesis. Institute of Automation, Measurement and Applied Informatics of the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava, Bratislava, Slovakia. June 2022. Supervisor: Anna Vargová. Thesis ID: SjF-13432-106440
 
 7. Michal Bíro: [BoBShield: Miniaturizovaný experiment „guľôčka na tyči“ (BoBShield: Miniature ball on beam experiment, in Slovak Language)](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Biro2022.pdf). Bachelor's thesis. Institute of Automation, Measurement and Applied Informatics of the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava, Bratislava, Slovakia. June 2022. Supervisor: Anna Vargová. Thesis ID: SjF-13432-104853
+
+
 
 ## Others
 1. Gergely Takács: [Nízkonákladové miniatúrne didaktické prostriedky pre pedagogický proces a výskum automatického riadenia na štandardizovaných mikroradičových platformách (Low-cost miniature didactic devices for teaching and researching automatic control on standardized microcontroller platforms, in Slovak language)](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2019c.pdf). Spektrum STU, Bratislava, 2019, ISBN: 978-80-227-4943-5. Edition of qualification works: theses for the professorial inauguration lecture. ([Presentation file.](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2019c_Presentation.pdf))
