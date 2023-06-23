@@ -11,6 +11,8 @@
 [About](#about)<br/>
 &nbsp;&nbsp;[Authors](#authors)<br/>
 
+[LinkShield R3](https://github.com/gergelytakacs/AutomationShield/wiki/LinkShield-R3)
+
 # <a name="intro"/>Introduction
 The LinkShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of LinkShield consists of a vertically placed servo motor connected to a horizontal flexible cantilever beam to simulate the vibration response of dynamic systems in motion—such as high-speed slender flexible robotic manipulator arms. The goal is to attenuate the vibrations of the beam measured by an accelerometer unit attached to its free end, thus creating a simple single-input single-output (SISO) feedback loop. The user may also set the reference angle of the servo manually—using a potentiometer.
 
@@ -216,4 +218,4 @@ This shield is currently designed and created within a Bachelor's thesis at the 
 ## <a name="authors"/>Authors
 * Hardware design: Martin Vríčan, Erik Mikuláš, Gergely Takács 
 * Software design: Martin Vríčan, Gergely Takács
-* Wiki: Martin Gulan, Gergely Takács
+* Wiki documentation: Martin Gulan, Erik Mikuláš and Gergely Takács

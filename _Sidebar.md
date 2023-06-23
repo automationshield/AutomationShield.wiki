@@ -3,13 +3,13 @@
 * [FloatShield][float]
 * [BoBShield][bob]
 * [LinkShield][link]
+* [AeroShield][aero]
 * [MotoShield][moto]
 * [HeatShield][heat]
 * [OptoShield][opto]
-* [BlowShield][blow]
-* [TugShield][tug]
+* [PressureShield][blow]
 * [TempShield][temp]
-* [AeroShield][aero]
+
 
 ## Publications
 * [Publications][publications]
@@ -41,7 +41,7 @@
 [moto]: https://github.com/gergelytakacs/AutomationShield/wiki/MotoShield-R2
 [opto]: https://github.com/gergelytakacs/AutomationShield/wiki/OptoShield
 [bob]: https://github.com/gergelytakacs/AutomationShield/wiki/BoBShield
-[blow]: https://github.com/gergelytakacs/AutomationShield/wiki/BlowShield
+[blow]: https://github.com/gergelytakacs/AutomationShield/wiki/PressureShield
 [tug]: https://github.com/gergelytakacs/AutomationShield/wiki/TugShield
 [link]: https://github.com/gergelytakacs/AutomationShield/wiki/LinkShield
 [aero]: https://github.com/gergelytakacs/AutomationShield/wiki/AeroShield

@@ -13,7 +13,7 @@
 
 
 # <a name="intro"/>Introduction
-The BlowShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of BlowShield consists of a vessel with integrated pressure sensor that is mapping pressure in the vessel and a pump. The goal is to obtain and keep the required value of pressure in the vessel despite its leakage. The value can be set by the user using the potenciometer. The power of the pump can be varied by applying a pulse width modulated (PWM) signal to it, thus manipulating airflow. The pump is an actuator and with the sensor it creates a simple single-input single-output (SISO) feedback loop that can be used in control engineering experiments.
+The PressureShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. The basic design of PressureShield consists of a vessel with integrated pressure sensor that is mapping pressure in the vessel and a pump. The goal is to obtain and keep the required value of pressure in the vessel despite its leakage. The value can be set by the user using the potenciometer. The power of the pump can be varied by applying a pulse width modulated (PWM) signal to it, thus manipulating airflow. The pump is an actuator and with the sensor it creates a simple single-input single-output (SISO) feedback loop that can be used in control engineering experiments.
 
 <img width="500" alt="blow_photo" src="https://github.com/gergelytakacs/AutomationShield/wiki/fig/Blow/Blow_photo.jpg">
 
@@ -26,15 +26,15 @@ For a better visualization the entire assembly was 3D-modeled (see the illustrat
 # <a name="api"/>Application programming interface
 
 ## <a name="io"/>C/C++ API
-The basic application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the BlowShield is included in the `BlowShield.h` header, which contains the `BlowClass` class that is constructed by default as the `BlowShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
+The basic application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the PressureShield is included in the `PressureShield.h` header, which contains the `PressureClass` class that is constructed by default as the `PressureShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
 
 The summary of basic functions should get you started quickly:
-* Output (sensor): `BlowShield.sensorRead();` 
-* Input  (actuator): `BlowShield.actuatorWrite();`
+* Output (sensor): `PressureShield.sensorRead();` 
+* Input  (actuator): `PressureShield.actuatorWrite();`
 
-The following subsections describe the methods used to access the input and output of the BlowShield. Note that before you begin an experiment you must initialize the hardware by calling
+The following subsections describe the methods used to access the input and output of the PressureShield. Note that before you begin an experiment you must initialize the hardware by calling
 
-`BlowShield.begin();`
+`PressureShield.begin();`
 
 which launches the I2C interface and starting the pressure sensor itself.
 
@@ -42,28 +42,28 @@ Although the sensor provides pressure readings directly in pascals, the outputs 
 100% in order to use the Serial Plotter functionality, where all outputs are scaled to the same axis. The calibration
 procedure is called by
 
-`BlowShield.calibrate();`
+`PressureShield.calibrate();`
 
 finding the minimal pressure readings. The max pressure value is fixed to 106000Pa due to component protection. Then map these values to percentages. 
 
 ### Input
 The actual pressure in the vessel is read by
 
-`y=BlowShield.sensorRead();`
+`y=PressureShield.sensorRead();`
 
 returning the scaled pressure inside the vessel as a floating point value from within the range of 0–100 (%). 
 
 ### Output
 By supplying the input `u` in the range of 0–100 (%) to the
 
-`BlowShield.actuatorWrite(u);`
+`PressureShield.actuatorWrite(u);`
 
 method, the user can set the power sent to the pump through the power circuitry. This method checks for constraints to
 avoid overflow, maps the input to 8-bit PWM integers, then sends it to the D11 pin of the Arduino.
 
 Finally, user reference from the potentiometer is acquired by calling
 
-`r=BlowShield.referenceRead();`
+`r=PressureShield.referenceRead();`
 
 returning the position of the potentiometer runner as a floating point scaled to 0–100 (%).
 
@@ -78,10 +78,10 @@ which makes use of the interrupt-driven sampling subsystem of the AutomationShie
 ![blow_pid](https://github.com/gergelytakacs/AutomationShield/wiki/fig/Blow/Blow_PID.png)
 
 # <a name="hardware"/>Detailed hardware description
-The BlowShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
+The PressureShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
 
 ## <a name="circuit"/>Circuit design
-The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the BlowShield from [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Blow/BlowShield_Circuit.zip).
+The circuit schematics has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics of the PressureShield from [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Blow/BlowShield_Circuit.zip).
 
 ![blow_pcb](https://github.com/gergelytakacs/AutomationShield/wiki/fig/Blow/Blow_Schematics.bmp)
 
@@ -93,7 +93,7 @@ Finally, the potentiometer **POT1 ** runner is attached to the A0 ADC capable pi
 
 
 ## <a name="parts"/>Parts
-To make a BlowShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
+To make a PressureShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
 | Part | Name                                                                                                             | Type/Value/Note                               | PCS |
 |------|------------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----|
@@ -123,7 +123,7 @@ To make a BlowShield either on a PCB or on a breadboard you will need the follow
 
 
 
-Note that the total cost of the above components and thus of the entire BlowShield is no more than $30 excluding labor and postage.
+Note that the total cost of the above components and thus of the entire PressureShield is no more than $30 excluding labor and postage.
 
 ## <a name="pcb"/>PCB
 The printed circuit board has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer and fits within the customary 100 x 100 mm limit of most board manufacturers. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Blow/BlowShield_PCB.zip) and [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Blow/BlowShield_Circuit.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Blow/BlowShield_Gerber.zip).
@@ -140,6 +140,6 @@ This shield was designed and created as a term project at the Institute of Autom
 * 3D-model design: Tomáš Tužinský
 * Hardware design: Martin Staroň, Martin Vríčan, Lukáš Kavoň
 * Software design: Anna Vargová, Eva Vargová
-* Wiki documentation: Vladimír Kmeť
+* Wiki documentation: Vladimír Kmeť, Erik Mikuláš and Gergely Takács
 * Postman: Matúš Ľeginus
 * Technical support: Radoslav Gago
