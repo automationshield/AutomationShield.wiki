@@ -16,7 +16,7 @@
 &nbsp;&nbsp;[Authors](#authors)<br/>
 
 #### Legacy documentation
-[Release 1: (MagnetoShield R1)](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoShield/993435cb0fb3cee840e43e1a2bc32eabbdb5bf99)
+[Release 1: (MagnetoShield R1)](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoShield/993435cb0fb3cee840e43e1a2bc32eabbdb5bf99) <br/>
 [Release 2: (MagnetoShield R2)](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoR2)
 
 # <a name="intro"/>Introduction
