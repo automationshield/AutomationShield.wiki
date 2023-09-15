@@ -17,11 +17,12 @@
 
 #### Legacy documentation
 [Release 1: (MagnetoShield R1)](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoShield/993435cb0fb3cee840e43e1a2bc32eabbdb5bf99)
+[Release 2: (MagnetoShield R2)](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoR2)
 
 # <a name="intro"/>Introduction
 The MagnetoShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project and presents a low-cost miniature magnetic levitation experiment. The device uses a solenoid electromagnet to generate a magnetic force which lifts up the permanent magnet. The goal is to control the position of the levitating magnet indirectly measured by a Hall effect sensor, which creates a simple single-input single-output (SISO) feedback loop. Due to its complexity and fast dynamics, MagnetoShield is great tool for learning and implementation of feedback control algorithms. The hardware is low-cost and small, making it ideal for take-home experiments or long-term student projects.
 
-![MagnetoShield](https://user-images.githubusercontent.com/18485913/71313088-2112c900-2434-11ea-90dc-818339cc13a1.png)
+![MagnetoShield](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/Magneto_ISO1.png)
 
 # <a name="api"/>Application programming interface
 The basic application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library contains hardware drivers and sample exercises for control systems engineering education. All functionality associated with the MagnetoShield is included in the `MagnetoShield.h` header, which contains the `MagnetoClass` class that is constructed by default as the `MagnetoShield` object. The functions specific to this shield mostly perform input/output peripheral communication.
@@ -205,4 +206,4 @@ This shield was designed and created within a Bachelor's thesis at the Institute
 ## <a name="authors"/>Authors
 * Hardware design: Gergely Takács, Jakub Mihalík
 * Software design: Gergely Takács, Jakub Mihalík
-* Wiki: Martin Gulan, Erik Mikuláš and Gergely Takács
+* Wiki: Martin Gulan, Erik Mikuláš, Anna Vargová and Gergely Takács
