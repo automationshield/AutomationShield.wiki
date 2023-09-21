@@ -43,7 +43,7 @@ There are no active preprints at the moment.
 
 7. Gergely Takács, Martin Vríčan, Erik Mikuláš and Martin Gulan: [An early hardware prototype of a miniature low-cost flexible link experiment](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2021b.pdf). In Proceedings of the 27th International Congress on Sound and Vibration, July 12-16, 2021, Prague, Czech Republic. pp. 1-8, ISBN: 978-83-7880-799-5, ISSN: ISSN 2329-3675. Published by the Silesian University Press, Gliwice, Poland  (Supplementary files: [Presentation file.](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2021b_Presentation.pdf), [Annotated audio/video presentation.](https://youtu.be/UZ5W5xjafzA)) 
 
-8. Anna Vargová, Ján Boldocký, Martin Gulan, Martin Staroň, Erik Mikuláš and Gergely Takács: [PressureShield: an open-source air pressure pocket lab for control engineering education](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Vargova2023.pdf). In Proceedings of the 24th International Conference on Process Control (PC), June 6-9, 2023, Štrbské Pleso, Slovakia. pp. 96-101, ISBN: N/A, ISSN: ISSN N/A.
+8. Anna Vargová, Ján Boldocký, Martin Gulan, Martin Staroň, Erik Mikuláš and Gergely Takács: [PressureShield: an open-source air pressure pocket lab for control engineering education](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Vargova2023.pdf). In Proceedings of the 24th International Conference on Process Control (PC), June 6-9, 2023, Štrbské Pleso, Slovakia. pp. 96-101, ISBN: 979-8-3503-4763-0
 
 ## Thesis works
 
@@ -100,7 +100,7 @@ Aerodynamic Floating experiment](https://github.com/gergelytakacs/AutomationShie
 1. Gergely Takács, Erik Mikuláš, Martin Vríčan and Martin Gulan: [Current-saving sampling for the embedded implementation
 of positive position feedback](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2020d.pdf). In Proceedings of the 49th International Congress and Exposition on Noise Control Engineering (Inter-Noise): Advances in Noise and Vibration Control Technology, August 23-26, 2020, Seoul, South Korea. pp. 537-547, ISSN: 0736-2935.
 
-2.  Danica Rosinová and Richard Schwary: [Teaching State-Space Control Methods Using a FloatShield Laboratory Plant](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Rosinova2023.pdf). In Proceedings of the 24th International Conference on Process Control (PC), June 6-9, 2023, Štrbské Pleso, Slovakia. pp. 261-266, ISBN: N/A, ISSN: ISSN N/A.
+2.  Danica Rosinová and Richard Schwarz: [Teaching State-Space Control Methods Using a FloatShield Laboratory Plant](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Rosinova2023.pdf). In Proceedings of the 24th International Conference on Process Control (PC), June 6-9, 2023, Štrbské Pleso, Slovakia. pp. 261-266, ISBN: 979-8-3503-4763-0.
 
 ## Thesis works
 
