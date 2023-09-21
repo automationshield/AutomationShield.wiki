@@ -91,6 +91,8 @@ tlaku v nádobe (PressureShield: A miniature device to control the pressure in a
 2. Micha Obergfell: [Linking Research Fields with Benchmark Systems – opportunities through the
 Aerodynamic Floating experiment](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Obergfell2020.pdf) A joint discussion with members of Slovak University of Technology in Bratislava (STU), University of Duisburg-Essen, Germany (UDE), and others. Presentation slides. October 2020. Automatic Control and Complex Systems, University of Duisburg-Essen.
 
+3. Gergely Takács, Anna Vargová, Erik Mikuláš et al.: [Introduction to Embedded Control Hardware](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Takacs2023_Frontseat). FrontSeat Summer School, Bratislava , 11-15.09.2023,  ([Practical part 1.](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Vargova2023b_Frontseat.pdf), [Practical part 1.](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Vargova2023b_Frontseat.pdf)
+
 # Publications using AutomationShield devices for research
 
 ## Conference papers
