@@ -125,7 +125,7 @@ In order to minimize the computational burden, MPC examples are formulated with 
 
 
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width=100%/>
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width=75%/>
 
 The above figure demonstrates the EMPC tracking of a reference distance, implemented in Simulink and deployed on the Arduino Due.
 
@@ -212,7 +212,8 @@ The structure for holding the solenoid was designed in Autodesk Fusion 360 and p
 ## <a name="pcb"/>PCB
 The printed circuit board has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer and fits within the customary 100 x 100 mm limit of most board manufacturers. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Magneto/MagnetoShield_PCB.zip) and [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Magneto/MagnetoShield_Circuit.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/wiki/file/Magneto/MagnetoShield_Gerber.zip).
 
-![magneto_pcb](https://user-images.githubusercontent.com/18485913/71308119-abd5d280-23f8-11ea-9ded-0aa222dbafd0.png)
+![magneto_pcb](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/PCB_Front.svg)
+![magneto_pcb2](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/PCB_Back.svg)
 
 # <a name="about"/>About
 This shield was designed and created within a Bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics (IAMAI) in 2017/2018. The Institute belongs to the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava. The thesis is available [here](https://github.com/gergelytakacs/AutomationShield/wiki/pdf/Mihalik2018.pdf).
