@@ -125,7 +125,7 @@ In order to minimize the computational burden, MPC examples are formulated with 
 ![magneto_eMPC](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg)
 
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width=2*\columnwidth />
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width=200/>
 
 The above figure demonstrates the EMPC tracking of a reference distance, implemented in Simulink and deployed on the Arduino Due.
 
