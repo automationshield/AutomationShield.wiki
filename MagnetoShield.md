@@ -115,6 +115,18 @@ The implementation of PID control in C/C++ is demonstrated by a [worked example]
 
 The above figure shows a typical and robustly repeatable closed-loop experiment. At the beginning of the experiment, the permanent magnet laying at rest is quickly pulled up close to the level of the solenoid, then settles on the first reference level r=14mm with some overshoot (upper graph). Other reference levels are followed closely. The levitation including the reference changes are obvious and visually engaging. The lower graph shows the corresponding input signal. The nonlinear nature of its closed-loop dynamics can be hypothetically further improved by better—possibly natively nonlinear—control methods.
 
+
+## <a name="controlMPC"/>Model predictive control
+Worked examples for MPC on the MagnetoShield provided with the AutomationShield library make use of two distinct development lines of the same control concept: processor-intensive implicit optimization performed online and memory-critical explicit MPC (EMPC). 
+The [µAO-MPC](https://github.com/muaompc/muaompc) package for implicit MPC and the [Multi-Parametric Toolbox](https://www.mpt3.org/) for explicit MPC were used.
+
+In order to minimize the computational burden, MPC examples are formulated with input-only constraints (0–10 V) and do not contain a stabilizing terminal set.
+
+![magneto_eMPC](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg)
+
+The above figure demonstrates the EMPC tracking of a reference distance, implemented in Simulink and deployed on the Arduino Due.
+
+
 ## <a name="ident"/>System identification
 
 Input-output experiments for data gathering can be easily launched, displayed and logged using the Arduino IDE. The system is open-loop unstable, therefore experimental data have to be obtained in a closed loop using a feedback controller. A [worked C/C++ example](https://github.com/gergelytakacs/AutomationShield/blob/master/examples/MagnetoShield/MagnetoShield_Identification/MagnetoShield_Identification.ino) initializes the sampling and PID control subsystems from the AutomationShield library. A pre-tuned PID controller is used to follow a reference output sequence, each setpoint for a thousand samples. In order to create a rich probe signal, the inputs computed by the controller are superimposed by a 1.5V pseudorandom signal generated in the device. The resulting input and corresponding output are logged.
