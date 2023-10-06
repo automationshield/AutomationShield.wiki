@@ -123,7 +123,7 @@ The [µAO-MPC](https://github.com/muaompc/muaompc) package for implicit MPC and 
 In order to minimize the computational burden, MPC examples are formulated with input-only constraints (0–10 V) and do not contain a stabilizing terminal set.
 
 ![magneto_eMPC](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg)
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width="200"/>
+<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/magnetoEmpc.svg" border="0" width=\columnwidth />
 
 The above figure demonstrates the EMPC tracking of a reference distance, implemented in Simulink and deployed on the Arduino Due.
 
