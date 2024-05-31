@@ -34,7 +34,7 @@ After initializing the shield, the calibration procedure is called by
 
 `BicopShield.calibrate();`,
 
-and for calibration of time of flight sensor on the BoB module use
+and for calibration of time of flight sensor on the BoB module is used
 
 `BicopShield.TOFcalibration();`.
 
