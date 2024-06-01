@@ -9,7 +9,7 @@
 * [OptoShield][opto]
 * [PressureShield][blow]
 * [TempShield][temp]
-
+* [BicopShield][bicop]
 
 ## Publications
 * [Publications][publications]
@@ -45,6 +45,7 @@
 [tug]: https://github.com/gergelytakacs/AutomationShield/wiki/TugShield
 [link]: https://github.com/gergelytakacs/AutomationShield/wiki/LinkShield
 [aero]: https://github.com/gergelytakacs/AutomationShield/wiki/AeroShield
+[bicop]: https://github.com/gergelytakacs/AutomationShield/wiki/BicopShield
 [publications]: https://github.com/gergelytakacs/AutomationShield/wiki/Publications
 [license]: https://creativecommons.org/licenses/by-nc/4.0/
 [acknowledgement]: https://github.com/gergelytakacs/AutomationShield/wiki/Funding
