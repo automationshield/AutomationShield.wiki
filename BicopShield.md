@@ -4,7 +4,9 @@
 &nbsp;&nbsp;&nbsp;[C/C++ API](#io)<br/>
 &nbsp;&nbsp;&nbsp;[Simulink API](#simulink)<br/>
 [Examples](#examples)<br/>
+&nbsp;&nbsp;&nbsp;[Identification](#identification)<br/>
 &nbsp;&nbsp;&nbsp;[Feedback control](#control)<br/>
+&nbsp;&nbsp;&nbsp;[State estimation](#kalman)<br/>
 [Detailed hardware description](#hardware)<br/>
 &nbsp;&nbsp;&nbsp;[Circuit design](#circuit)<br/>
 &nbsp;&nbsp;&nbsp;[Parts](#parts)<br/>
@@ -82,14 +84,6 @@ When using this library and arduino package, code is run directly on the microco
 
 # <a name="examples"/>Examples
 
-## <a name="control"/>Feedback control
-The following sample examples were implemented in both Arduino IDE and Simulink API. Let us start with PID control, since it most certainly forms an important part of any fundamental control course. The discrete PID controller assumed in this demonstration was hand-tuned. The figure below shows the result of its real-time implementation in Arduino IDE with the help of API, plotted in MATLAB. The arm tracks the desired angle reference, set automatically using predefined reference trajectory, swiftly and accurately. The example uses the PID framework from Automation-Shield to aid the learning progress of beginners even more.
-
-<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/93627b8d-88ff-440f-ac12-5f0dc8535654" width="900">
-
-Another example demonstrates the state-feedback control,  linear-quadratic regulator (LQR) compared with explicit model predictive regulator (EMPC). To design it, we used the state-space model obtained from the identification example. The controller was implemented using C/C++ API, assuming calculation of angular velocity from position measurements via a finite difference method. The resulting control performances of both are beyond sufficient. As shown in figure below, the EMPC is way better.
-
-<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/e78ce72f-f1ac-4a92-86b1-6c286d3632aa" width="900">
 
 ## <a name="identification"/>System identification
 
@@ -104,6 +98,21 @@ The input-output data for system identification were obtained from PID example. 
 
 <img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/8cbeb31e-2394-445f-acce-f2ccb6cb8b8d" width="900">
 
+## <a name="control"/>Feedback control
+The following sample examples were implemented in both Arduino IDE and Simulink API. Let us start with PID control, since it most certainly forms an important part of any fundamental control course. The discrete PID controller assumed in this demonstration was hand-tuned. The figure below shows the result of its real-time implementation in Arduino IDE with the help of API, plotted in MATLAB. The arm tracks the desired angle reference, set automatically using predefined reference trajectory, swiftly and accurately. The example uses the PID framework from Automation-Shield to aid the learning progress of beginners even more.
+
+<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/93627b8d-88ff-440f-ac12-5f0dc8535654" width="900">
+
+Another example demonstrates the state-feedback control,  linear-quadratic regulator (LQR) compared with explicit model predictive regulator (EMPC). To design it, we used the state-space model obtained from the identification example. The controller was implemented using C/C++ API, assuming calculation of angular velocity from position measurements via a finite difference method. The resulting control performances of both are beyond sufficient. As shown in figure below, the EMPC is way better.
+
+<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/e78ce72f-f1ac-4a92-86b1-6c286d3632aa" width="900">
+
+## <a name="kalman"/>State estimation
+Kalman filter was used for state estimation in the examples with LQ and EMPC control. For LQ, the Kalman filter was used in the Simulink API and for EMPC control in the C/C++ API. It was also used to verify the identified model, where it follows the trajectory of the measured data well, while it has a smoother behavior.
+<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/d51a246f-4fa5-42f5-84a9-26c5dbf6a459" width="900">
+
+Previous figure detailed:
+<img src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/2b3426fd-c607-40d7-a4fa-a309465854e4" width="900">
 
 # <a name="hardware"/>Detailed hardware description
 The BicopShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
