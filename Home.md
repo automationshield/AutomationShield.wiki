@@ -22,6 +22,7 @@ Currently the reference designs of these shields are available:
 * [AeroShield](https://github.com/gergelytakacs/AutomationShield/wiki/AeroShield) - motor speed and angle feedback experiment
 * [BoBShield](https://github.com/gergelytakacs/AutomationShield/wiki/BoBShield) - the classical ball-on-beam (seesaw) control experiment
 * [PressureShield](https://github.com/gergelytakacs/AutomationShield/wiki/BlowShield) - a pressure control experiment
+* [BicopShield](https://github.com/gergelytakacs/AutomationShield/wiki/BicopShield) - a bicopter control experiment
 
 We are in the process of developing new types of shields. We are currently working on a new experimental device to add to this portfolio in the future. Concept devices include
 
@@ -54,6 +55,7 @@ The library currently supports the following AutomationShield hardware in their 
 | HeatShield     | ✅      |       | R1      | 
 | OptoShield     | ✅      |       | R1      | 
 | AeroShield     | ✅      |       | R3      |
+| BicopShield     | ✅      |       | R1      |
 | FurutaShield    |         |        |❌¹     |        
 | TugShield      |         |✅     | R1      | 
 | TempShield     |         |❌²    | -³        | 
@@ -76,6 +78,7 @@ The current status of the library for individual API is as follows:
 | FurutaShield    |         |       |              |||||
 | TugShield      | ✅        | ✅    | ✅          |||||
 | AeroShield     | ✅        | ✅    | ✅          |||||
+| BicopShield     | ✅        |     | ✅          |||||
 | TempShield     |            |       |             |||||
 
 - ❌ Can not be deployed for technical reasons.
@@ -98,6 +101,7 @@ The library implements the following feedback control concepts in real-time hard
 | HeatShield     |✅       |✅              |✅    |       |      |       |        |             |
 | OptoShield     |          |✅             |✅    |       |      |       |        |             |
 | AeroShield     |✅        |✅             |✅    |✅     |      |       |        |             |
+| BicopShield     |✅        |✅             |✅    |✅     | ✅     |       | ✅       |             |
 | FurutaShield    |          |                |       |       |      |       |        |             |             
 | TugShield      |       
 | TempShield     |          |                |       |       |      |       |        |             |    
