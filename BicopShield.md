@@ -166,13 +166,13 @@ To make an BicopShield either on a PCB or on a breadboard you will need the foll
 Note that the total cost of the above components and thus of the entire BicopShield is no more than 40€ excluding labor, postage and soldering material. Excluding BoB extension total cost is no more than 35€
 
 ## <a name="pcb"/>PCB
-The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/user-attachments/files/15516059/BiCopShield_PCB.zip), while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/user-attachments/files/15516753/BiCopShield_PCB_gerber.zip).
+The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/user-attachments/files/15516059/BiCopShield_PCB.zip), while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/user-attachments/files/15757155/BiCopShield_PCB_gerber.zip).
+
 
 
 The assembled shield is fixed mechanically and electrically to the Arduino board through stackable header pins. The location of the components is also illustrated in the PCB layout below. The pendulum body is attached through 4 pre-drilled holes made in the manufacturing process.  
 
-<img width="900" alt="pcbFront" src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/05e4c9e6-12bc-4fd2-9513-1202dff1b96f">
-
+<img width="900" alt="pcbFront" src="https://github.com/gergelytakacs/AutomationShield/assets/127301773/fa6a1ee8-ef18-40a5-8230-0a23404f3c9b">
 
 # <a name="about"/>About
 This shield was designed and created as a master's thesis at the  Institute of Automation, Informatization, and Measurement. The Institute belongs to the Faculty of Mechanical Engineering, Slovak University of Technology in Bratislava in 2023/2024.
