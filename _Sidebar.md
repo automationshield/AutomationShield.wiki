@@ -11,6 +11,8 @@
 * [TempShield][temp]
 * [BicopShield][bicop]
 
+## AutomationShield Online
+* [ASO][aso]
 ## Publications
 * [Publications][publications]
 * [BiBTeX][bibtex]
@@ -49,3 +51,4 @@
 [publications]: https://github.com/gergelytakacs/AutomationShield/wiki/Publications
 [license]: https://creativecommons.org/licenses/by-nc/4.0/
 [acknowledgement]: https://github.com/gergelytakacs/AutomationShield/wiki/Funding
+[aso]: https://github.com/gergelytakacs/AutomationShield/wiki/BicopShield
