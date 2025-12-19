@@ -28,7 +28,7 @@ The 3D printed parts — the main body, elbows, mass holder — are available fo
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `FurutaShield.h` header file contains the forward declaration of the `FurutaShield` for hardware interface methods. An `FurutaShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automationshield/automationshield). This library includes header files for all available devices from the AutomationShield family. The `FurutaShield.h` header file contains the forward declaration of the `FurutaShield` for hardware interface methods. An `FurutaShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
 
 `FurutaShield.begin(int microstepp = 32);`
 
