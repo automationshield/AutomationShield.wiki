@@ -10,6 +10,7 @@
 * [PressureShield][blow]
 * [TempShield][temp]
 * [BicopShield][bicop]
+* [FurutaShield][furuta]
 
 ## AutomationShield Online
 * [ASO][aso]
@@ -52,3 +53,4 @@
 [license]: https://creativecommons.org/licenses/by-nc/4.0/
 [acknowledgement]: https://github.com/automationshield/automationshield/wiki/Funding
 [aso]: https://github.com/automationshield/automationshield/wiki/AutomationShield-Online
+[furuta]: https://github.com/automationshield/automationshield/wiki/FurutaShield
