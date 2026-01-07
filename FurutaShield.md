@@ -246,3 +246,4 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 * Software design: 
 * Wiki documentation: 
 [FurutaShield_PCB.zip](https://github.com/user-attachments/files/24471094/FurutaShield_PCB.zip)
+[FurutaShield_PCB.zip](https://github.com/user-attachments/files/24471120/FurutaShield_PCB.zip)
