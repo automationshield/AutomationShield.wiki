@@ -19,9 +19,12 @@ The FurutaShield belongs to the family of control engineering education devices 
 
 The FurutaShield is based on an Arduino development board with a standard R3 pinout. The device consists of a custom PCB (b) carrying a 3D-printed main body (c) that holds the stepper motor(d). The pendulum is formed by horizontal (h) and vertical (j) carbon rods joined by a 3D-printed elbow (i). The horizontal arm is coupled to the motor shaft through a second elbow (e), which also carries a magnetic encoder (f) for position measurement. A 3D-printed component (k) at the end of the vertical rod holds an additional mass (l), improving modularity. While the vertical pendulum rotates freely, the horizontal arm is in this version constrained by the sensor cable length.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b8f5df54-631d-4cef-9f1f-9fb36591d19c" alt="test">
+</p>
 
 
- FOTO FURUTY
+
 
 The 3D printed parts — the main body, elbows, mass holder — are available for download as print-ready .stl [files](****). 
 
