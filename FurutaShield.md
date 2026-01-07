@@ -189,9 +189,12 @@ state-space model (orange) – with experimental data (blue).</figcaption>
 
 ## <a name="circuit"/>Circuit design
 
-Following the electronic schematics, the voltage for the motor **M1** is supplied from an external source through the barrel jack connector on the Arduino board, while the power supplied to motor is controlled by the low-side MOSFET transistor **Q1** which receives a PWM signal from Arduino pin D5 through the \SI{1000}{\ohm} current limiting resistor. Floating states are handled by a 10kΩ pull-down resistor **R9**, while a diode **D1** ensures back electromotive-force (EMF) protection. Operating voltage of the motor is 3.7V, hence a buck-down converter **U1** steps down the voltage using resistors **R1**, **R2** and **R3**, capacitors **C1** and **C2**, and coil **L1** layout. The microchip **U2** is responsible for measurement of the current drawn by the motor, by comparing the voltage drop across the shunt resistor **R4**. There is also a 10kΩ pull-down resistor **R5** on the output of the current monitor, and the VIN+ and V+ pins feature filter capacitors **C3** and **C4**. The magnetic encoder is integrated into the breakout PCB with two capacitors, and connected to the I2C bus connectors of the Arduino (SDA, SCL). Finally, there is a potentiometer **POT1** with a small plastic shaft that may be used to manually set the desired reference angle signal. The electronic schematics was designed in the free version of [DIPTrace](https://diptrace.com/). You may download the circuit schematics of the AeroShield from [here](https://github.com/cenculis/Bakalarka/files/8740608/Scheme_AeroShield.zip).
+It is necessary to power the stepper motor from an external 9 V supply. The stepper motor is driven by a DRV8825 driver, while the microcontroller provides the STEP and DIR pulses to the driver. The PCB carries two 10 kΩ potentiometers: the first sets the driver’s current limit, which depend on type of the stepper motor, and the second (with a small plastic shaft) allows the user to adjust the arm reference during experiments. The PCB also includes a small status LED that indicates a correct connection between the microcontroller and the device. The electronic schematics was designed in the free version of [DIPTrace](https://diptrace.com/). You may download the circuit schematics of the FurutaShield from 
+[here](https://github.com/user-attachments/files/24471734/FurutaShield_Scheme.zip).
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/scheme.svg" width="700">
+
+![PCB_FurutaPendulum_Scheme](https://github.com/user-attachments/assets/e5c7287c-70c6-4280-8e61-a298ba1858db)
+
 
 
 ## <a name="parts"/>Parts
@@ -231,19 +234,20 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 | Heat Insert| -                  | BN 1052, M3                                                                       | 2     |
 
 
-Note that the total cost of the above components and thus of the entire AeroShield is no more than $25 excluding labor, postage and soldering material.
+Note that the total cost of the above components and thus of the entire FurutaShield is no more than $40 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
-The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/gergelytakacs/AutomationShield/files/8824259/Scheme_AeroShield.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/files/8824254/PCB_AeroShield_gerber.zip).
-![BreakBoard](https://github.com/user-attachments/assets/cdcdbe85-5b66-42f2-bbee-8ed38f379583)
+The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout can be downloaded [here](https://github.com/user-attachments/files/24471120/FurutaShield_PCB.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/files/8824254/PCB_AeroShield_gerber.zip).
+
+<img src="https://github.com/user-attachments/assets/892a8a11-ef0c-422a-9b8b-f36fec8a08d8" alt="BreakBoard" width="900">
+
+<img src="https://github.com/user-attachments/assets/cdcdbe85-5b66-42f2-bbee-8ed38f379583" alt="BreakBoard" width="400">
 
 # <a name="about"/>About
-This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2021/2022.
+This shield was designed and created as a master's thesis at the Institute of Automation, Informatization, and Measurement. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2024/2025.
 
 ## <a name="authors"/>Authors
-* 3D-model design: Peter Tibenský
-* Hardware design: Ján Boldocký, Erik Mikuláš, Denis Skokan, Peter Tibenský, Anna Vargová, Dávid Vereš, Tadeas Vojtko and Gergely Takács
-* Software design: 
-* Wiki documentation: 
-[FurutaShield_PCB.zip](https://github.com/user-attachments/files/24471094/FurutaShield_PCB.zip)
-[FurutaShield_PCB.zip](https://github.com/user-attachments/files/24471120/FurutaShield_PCB.zip)
+* 3D-model design: Ján Suchý
+* Hardware design: Michal Paučo, Ján Suchý
+* Software design: Michal Paučo
+
