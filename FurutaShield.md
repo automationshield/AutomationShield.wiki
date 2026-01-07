@@ -195,14 +195,47 @@ Following the electronic schematics, the voltage for the motor **M1** is supplie
 
 
 ## <a name="parts"/>Parts
-To make an AeroShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
+To make an FurutaShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
-| part      | name                | Type/Value/Note          | PCS   |
-|---------- |-------------------- |--------------------------|-------|
+| part      | name                | Type/Value/Note                                                                 | PCS   |
+|---------- |-------------------- |----------------------------------------------------------------------------------|-------|
+| PCB       | (b)                 | FR4, 2 layer, 1.6 mm thick                                                       | 1     |
+| Motor     | (d), M              | NEMA 17 stepper, 1.8 deg, 42×42×23 mm, 21×Ø5 mm shaft                            | 1     |
+| Magnetic encoder | (f)          | AS5600, 12-bit on-axis magnetic rotary position sensor                           | 1     |
+| Plastic ball bearings | (g)     | IGUS BB-694-B180-30-ES                                                            | 2     |
+| Carbon rod | (h)                | 100 mm long, circular cross-section Ø4 mm × Ø3 mm, stock length 1 m              | 0.1   |
+| Carbon rod | (j)                | 120 mm long, circular cross-section Ø4 mm × 3 mm, stock length 1 m               | 0.12  |
+| 3D printed parts | (c),(e),(i),(k) | PETG print, 49 g filament, print time 5 h 37 min                               | 4     |
+| Additional weight | (l)          | Custom washer                                                                      | 1     |
+| Motor driver | U1                | 2.5 A bipolar stepper motor driver, DRV8825PWP (A 595-DRV8825PWP)                | 1     |
+| Potentiometer | POT1             | 10 kΩ, CA14                                                                       | 1     |
+| Turning knob | -                 | 5 mm × 18.7 mm, e.g. ACP 14187-NE                                                 | 1     |
+| Potentiometer | POT2             | 10 kΩ, 100 mΩ, SMD                                                                | 1     |
+| Resistor   | R1                 | 100 Ω, 1%, SMD 0805                                                               | 1     |
+| Resistor   | R2,R3              | 100 mΩ, 1%, SMD 0805                                                              | 3     |
+| Resistor   | R4                 | 1.5 kΩ, 5%, SMD 0805                                                              | 1     |
+| Resistor   | R5                 | 10 kΩ, 5%, SMD 0805                                                               | 2     |
+| Resistor   | R6,R7              | 4.7 Ω, 5%, SMD 0805                                                               | 1     |
+| Capacitor  | C1                 | 4.7 µF, SMD 0805                                                                  | 1     |
+| Capacitor  | C2,C3,C5           | 0.1 µF, 50 V, SMD 0805                                                            | 3     |
+| Capacitor  | C4                 | 10 nF, SMD 0805                                                                   | 1     |
+| Capacitor  | C6                 | 0.47 µF, SMD 0805                                                                 | 1     |
+| Capacitor  | C7                 | 100 µF, THT, 11 × Ø5 mm                                                           | 1     |
+| Diode      | D1                 | 1N4001 (DO-214), 50 V, 1 A                                                        | 1     |
+| Connector  | J1,M1              | JST-XH male, 2.54 mm pitch, 4-pin                                                 | 2     |
+| Jumper cable (sensor) | -       | 4-pin, min. 25 cm                                                                 | 1     |
+| Jumper cable (motor)  | -       | 4-pin, min. 10 cm                                                                 | 1     |
+| Header     | -                  | JST-XH female, 2.54 mm pitch                                                      | 2     |
+| Screws     | -                  | DIN 912: 8 pcs M3×5, 6 pcs M3×10, 1 pcs M2×10                                     | 15    |
+| Nuts       | -                  | DIN 934, M2                                                                       | 1     |
+| Heat Insert| -                  | BN 1052, M3                                                                       | 2     |
+
 
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $25 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
+The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/gergelytakacs/AutomationShield/files/8824259/Scheme_AeroShield.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/files/8824254/PCB_AeroShield_gerber.zip).
+![BreakBoard](https://github.com/user-attachments/assets/cdcdbe85-5b66-42f2-bbee-8ed38f379583)
 
 # <a name="about"/>About
 This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2021/2022.
@@ -212,3 +245,4 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 * Hardware design: Ján Boldocký, Erik Mikuláš, Denis Skokan, Peter Tibenský, Anna Vargová, Dávid Vereš, Tadeas Vojtko and Gergely Takács
 * Software design: 
 * Wiki documentation: 
+[FurutaShield_PCB.zip](https://github.com/user-attachments/files/24471094/FurutaShield_PCB.zip)
