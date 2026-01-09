@@ -73,6 +73,10 @@ The shield includes a built-in potentiometer, and its current setting can be rea
 
 Here, a value of 50\% corresponds to the arm’s zero reference angle, while values below or above 50\% shift the reference point accordingly.
 ## <a name="simulink"/>Simulink API
+Using Simulink to control the FurutaShield can be more intuitive than programming in C/C++, thanks to the visual representation of closed-loop experiments. This requires installing the Simulink Support Package for Arduino Hardware, which supplies blocks interfacing with the core hardware functionality.
+
+To control the FurutaShield from MATLAB/Simulink, we provide a set of built-in blocks. Users can either build the model from separate blocks `Actuator Write`, `Sensor Read` and `Reference Read` or exploit a single block, `FurutaShield`, interfacing the entire device..
+<img src="https://github.com/user-attachments/assets/65dcb149-e1e9-435d-b6e6-47e4c71f52cc" alt="BreakBoard" width="800">
 
 # <a name="examples"/>Examples
 
