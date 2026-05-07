@@ -48,19 +48,18 @@ The main role of the software part of the AutomationShield project is to provide
 The library currently supports the following AutomationShield hardware in their respective release (R) versions:
 |                | Release | Beta | Hardware  | 
 |----------------|---------|-------|----------|
+| AeroShield     | ✅      |       | R3      |
 | MagnetoShield  | ✅      |       | R4      | 
 | FloatShield    | ✅      |       | R4      | 
+| FurutaShield   | ✅      |       | R1      |        
 | BOBShield      | ✅      |       | R2      |  
-| LinkShield     | ✅      |       | R1      | 
 | MotoShield     | ✅      |       | R1      |
 | PressureShield | ✅      |       | R2      | 
 | HeatShield     | ✅      |       | R1      | 
 | OptoShield     | ✅      |       | R1      | 
-| AeroShield     | ✅      |       | R3      |
-| BicopShield     | ✅      |       | R1      |
-| FurutaShield    |         |        |❌¹     |        
-| TugShield      |         |✅     | R1      | 
-| TempShield     |         |❌²    | -³        | 
+| BicopShield    | ✅      |       | R1      |
+| LinkShield     | ✅      |       | R1      | 
+
 - ¹ Under development
 - ² Not available
 - ³ Hardware has not been realized yet.
@@ -69,19 +68,17 @@ The current status of the library for individual API is as follows:
 
 |                |  Arduino  | MATLAB | Simulink⁵ | Python³ | LabView | Octave | Scilab |
 |----------------|-----------|--------|----------| --------| --------| -------| -------|
+| AeroShield     | ✅        | ✅    | ✅          |||||
 | MagnetoShield  | ✅        | ❌¹   | ✅       |✅      |❌¹⋅²    |❌¹     |❌¹   |
-| FloatShield    | ✅        | ✅¹⋅⁴   | ✅      |||||
+| FloatShield    | ✅        | ✅¹⋅⁴  | ✅      |||||
+| FurutaShield   | ✅        | ❌    | ✅          |||||
 | BOBShield      | ✅        |        | ✅       |||||
-| LinkShield     | ✅        | ❌¹   |            |||||
 | MotoShield     | ✅        | ✅¹   |  ✅         |||||
 | PressureShield | ✅        | ✅    | ✅          |||||
 | HeatShield     | ✅        | ✅¹   | ✅          |||||
 | OptoShield     | ✅        | ❌¹   | ✅          |||||
-| FurutaShield   | ✅        | ❌    | ✅          |||||
-| TugShield      | ✅        | ✅    | ✅          |||||
-| AeroShield     | ✅        | ✅    | ✅          |||||
 | BicopShield     | ✅        |     | ✅          |||||
-| TempShield     |            |       |             |||||
+| LinkShield     | ✅        | ❌¹   |            |||||
 
 - ❌ Can not be deployed for technical reasons.
 - ¹ Serial communication only, no deployment possible.
