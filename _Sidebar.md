@@ -3,6 +3,7 @@
 * [MagnetoShield][magneto]
 * [FloatShield][float]
 * [FurutaShield][furuta]
+* [BoPShield][bop]
 * [BoBShield][bob]
 * [LinkShield][link]
 * [MotoShield][moto]
@@ -44,7 +45,8 @@
 [magneto]: https://github.com/automationshield/automationshield/wiki/MagnetoShield
 [moto]: https://github.com/automationshield/automationshield/wiki/MotoShield-R2
 [opto]: https://github.com/automationshield/automationshield/wiki/OptoShield
-[bob]: https://github.com/automationshield/automationshield/wiki/BoBShield
+[bob]: https://github.com/automationshield/automationshield/wiki/BoPShield
+[bop]: https://github.com/automationshield/automationshield/wiki/BoBShield
 [blow]: https://github.com/automationshield/automationshield/wiki/PressureShield
 [tug]: https://github.com/automationshield/automationshield/wiki/TugShield
 [link]: https://github.com/automationshield/automationshield/wiki/LinkShield
