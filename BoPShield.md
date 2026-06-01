@@ -21,76 +21,50 @@ The BOPShield is based on an Arduino development board. The device itself is bui
 The position of the ball is measured using a four-wire resistive touchscreen mounted on the top surface of the platform. A custom adapter PCB is used to interface the touchscreen connector with the main control board. Additional user interface elements, including push-buttons, a potentiometer, and status LEDs, are integrated into the device to enable user interaction and configuration of operating modes.
 
 The entire assembly is supported by a set of 3D-printed mechanical components designed specifically for the device. The BOPShield represents a MIMO (Multiple-Input Multiple-Output) system, where the objective is to control the two-dimensional position of a ball rolling on the platform by adjusting its inclination along both axes. The user may select one of several predefined reference trajectories, such as center point stabilization, circular or oval motion. The device serves as a practical educational platform for the implementation and testing of various control algorithms, including PID and state-space-based controllers.
+<img width="700" height="700" alt="model" src="https://github.com/user-attachments/assets/01316d54-bc77-4c5c-9707-8bba19986368" />
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/AeroShield.png" width="700"> 
-
-<!---  <img align="right" src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/3DAero.png" width="350"> --->
-
-The 3D printed parts — the main body, elbow, motor holder and magnet holder — are available for download as print-ready .stl [files](https://github.com/gergelytakacs/AutomationShield/files/8824121/AeroShield_readyToPrint.zip). 
-
-
-
-
-
+The 3D printed parts — the levers, motor supports and platform— are available for download as print-ready .stl [files](https://github.com/user-attachments/files/28470932/Details.zip).
 
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
+The software interface of the BOPShield is implemented in C/C++ as part of the open-source AutomationShield Arduino ecosystem. The main functionality of the device is defined in the BOP_Shield.h header file, which declares the BOPClass class and its associated methods for communication with the hardware components. A global instance of this class, named BOPShield, is also created within the library, providing a simple and intuitive interface for users. After including the header, the system can be simply started by calling the
 
-`AeroShield.begin();`
+`BOPShield.begin();`
 
-method launching the I2C interface and starting the magnetic encoder itself. This method also provides information about the sensor's functionality by detecting the magnet and printing to the serial port whether the magnet can be sensed or not. 
+The begin() function initializes the basic input and output interface of the BOPShield. It configures the required Arduino pins using the pinMode() function, assigning the correct operating mode to the buttons, potentiometer, and other interface elements. After calling begin(), the BOPShield is prepared for communication with the microcontroller and ready for sensor reading and actuator control.
 After initializing the shield, the calibration procedure is called by
 
-`AeroShield.calibrate();`
+`BOPShield.calibration();`
 
-which reads the minimal and maximal angle of the pendulum and maps these values correspondingly to percentages (0-100%) or degrees (0-360°). After calibration, the minimal angle value is stored in the form of a global variable `startAngle` for later use.
+which is used to set both servomotors to their predefined neutral positions. This ensures that the levers are aligned correctly and the platform is positioned parallel to the table surface before operation. 
 
 ### Output
-The angular displacement of the pendulum is read by
+The position of the ball is obtained using the 
 
-`y=AeroShield.sensorRead();` 
+`BOPShield.sensorRead()`
 
-returning the raw angle reading, which is then mapped to an angle value in the range of 0-360°.
-
-The current drawn by the motor is read by
-
-`y=AeroShield.readCurrent();` 
-
-which provides an averaged current reading in the form of a floating point number.
+ This function reads the measured values from the resistive touchscreen and returns them as a two-dimensional vector containing the current X and Y coordinates of the ball. The output is represented using the `BLA::Matrix<2,1>` data type, which allows the measured position to be conveniently used in control algorithms and mathematical operations.
 
 ### Input
-By supplying the input `u` in the range of 0-100% to the
+The servomotors are controlled using the
 
-`AeroShield.actuatorWrite(u);` 
+ `BOPShield.actuatorWrite(uX, uY)`
 
-method, the user can control the speed of the motor. This method also constrains the output value to avoid overflow and maps the input to an 8-bit PWM integer. The output of this method is then sent to the Arduino pin D5, which is used to deliver the PWM signal to the PCB circuitry.
+ This function receives the required control signal and converts it into the corresponding angular position of each motor. The calculated angle values are then sent to the servomotors, allowing the platform to tilt in the desired direction and influence the motion of the ball.
 
-Finally, a reference angle set by the user is acquired from the potentiometer by calling
+Several functions are implemented in the library to define the reference position of the ball for different operating modes. These include balancing the ball in the centre of the platform, as well as generating circular and oval reference trajectories.
 
-`r=AeroShield.referenceRead();` 
+For trajectory tracking, the functions 
 
-which returns the position of the potentiometer runner as a floating point scaled to 0-100%.
+`BOPShield.circle(analogRead(_P))` 
 
-<img src="ttps://user-images.githubusercontent.com/92367957/171638842-b0134654-f1c3-43b4-a338-6470c7ce974f.png" width="600"> 
+ `BOPShield.oval(analogRead(_P))`
 
+ were used. These functions work with predefined arrays of X and Y coordinate values, which describe the required path of the ball on the touchscreen surface. The transition speed between individual reference points is adjusted according to the value read from the potentiometer, allowing the user to change the trajectory speed during operation.
 
+For centre balancing, the reference position is defined by the variables `rX` and `rY`. Their values correspond to the centre of the platform expressed in millimetres.
 
-## <a name="matlab"/>MATLAB API
-If you cannot program in C/C++ just yet, you may want to try out the MATLAB API for the AeroShield that enables to access the hardware through the [MATLAB](https://www.mathworks.com/downloads/) command line and scripts. It utilizes the [MATLAB Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/47522-matlab-support-package-for-arduino-hardware) which enables communication between the Arduino prototyping platform and the development computer.
-
-To prevent confusion between the C/C++ and the MATLAB API, the two interfaces are as similar as possible. The MATLAB API is written in object-oriented script and the user must first create an instance from the class: 
-
-`AeroShield=AeroShield;` 
-
-The AeroShield device is then initialized by calling 
-
-`AeroShield.begin('COM3','UNO');` 
-
-which will simply load a server code to the microcontroller, unless it is not already present. This means that the closed-loop control by the API in MATLAB is not strictly real-time, since commands are transferred through the serial link between the board and the computer and may be affected by transfer speed or operating system behavior. However, being able to use the high-level MATLAB script allows you to run live experiments under this already familiar software platform and, most importantly, to create and test more advanced control frameworks with minimal effort.
-
-The operation of the MATLAB API is otherwise completely identical to the Arduino version, mentioned before. Therefore, methods such as `calibrate()`, `actuatorWrite()` and `referenceRead()` are all implemented for the AeroShield in MATLAB library.
 
 ## <a name="simulink"/>Simulink API
 An even more intuitive tool for creating control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the core hardware functionality.
