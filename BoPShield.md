@@ -141,32 +141,32 @@ An indicator LED together with a current-limiting resistor is included on the bo
 
 ## <a name="parts"/>Parts
 To make an BOPShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
-| Component | Quantity |
-|-----------|----------|
-| 10 µF Capacitor | 2 |
-| 130 Ω Resistor | 3 |
-| SMD LED 1206 | 1 |
-| Molex Connector | 1 |
-| JST XH 4-pin Connector | 2 |
-| CA9V Potentiometer | 1 |
-| 6 × 6 mm Tactile Push Button | 2 |
-| JST XH 3-pin Connector | 2 |
-| Crimp Connector | 14 |
-| Hook-up wire, 22 AWG | 4 |
-| PCB | 1 |
-| DMS-MG90 Micro Servo | 2 |
-| LCD Touch Panel N010-0554-T241 | 1 |
-| Ball Joint | 4 |
-| Threaded Rod | 2 |
-| Universal Joint (Hooke Joint) | 1 |
-| Steel Ball | 1 |
-| M2.5 × 8 mm Screws | 2 |
-| M2 × 8 mm Screws | 10 |
-| M2 × 5 mm Screws | 2 |
-| M3 × 10 mm Screw | 1 |
-| M3 Nuts | 2 |
-| M2 Nuts | 6 |
-| Stackable header pins | 4 |
+| Part | Component | Quantity |
+|-----------|----------|----------|
+| C1, C2 | 10 µF Capacitor | 2 |
+| R1, R2, R3 | 130 Ω Resistor | 3 |
+| D1 | SMD LED 1206 | 1 |
+| J1 | Molex Connector | 1 |
+| J2 | JST XH 4-pin Connector | 2 |
+| POT1 | CA9V Potentiometer | 1 |
+| — | 6 × 6 mm Tactile Push Button | 2 |
+| — | JST XH 3-pin Connector | 2 |
+| — | Crimp Connector | 14 |
+| — | Hook-up wire, 22 AWG | 4 |
+| — | PCB | 2 |
+| — | DMS-MG90 Micro Servo | 2 |
+| — | LCD Touch Panel N010-0554-T241 | 1 |
+| — | Ball Joint | 4 |
+| — | Threaded Rod | 2 |
+| — | Universal Joint (Hooke Joint) | 1 |
+| — | Steel Ball | 1 |
+| — | M2.5 × 8 mm Screws | 2 |
+| — | M2 × 8 mm Screws | 10 |
+| — | M2 × 5 mm Screws | 2 |
+| — | M3 × 10 mm Screw | 1 |
+| — | M3 Nuts | 2 |
+| — | M2 Nuts | 6 |
+| — | Stackable Header Pins | 4 |
 
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $50 excluding labor, postage and soldering material.
 
