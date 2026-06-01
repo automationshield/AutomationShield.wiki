@@ -21,7 +21,7 @@ The BOPShield is based on an Arduino development board. The device itself is bui
 The position of the ball is measured using a four-wire resistive touchscreen mounted on the top surface of the platform. A custom adapter PCB is used to interface the touchscreen connector with the main control board. Additional user interface elements, including push-buttons, a potentiometer, and status LED, are integrated into the device to enable user interaction and configuration of operating modes.
 
 The entire assembly is supported by a set of 3D-printed mechanical components designed specifically for the device. The BOPShield represents a MIMO (Multiple-Input Multiple-Output) system, where the objective is to control the two-dimensional position of a ball rolling on the platform by adjusting its inclination along both axes. The user may select one of several predefined reference trajectories, such as center point stabilization, circular or oval motion. The device serves as a practical educational platform for the implementation and testing of various control algorithms, including PID and state-space-based controllers.
-<img width="700" height="700" alt="model" src="https://github.com/user-attachments/assets/01316d54-bc77-4c5c-9707-8bba19986368" />
+<img width="500" height="500" alt="model" src="https://github.com/user-attachments/assets/01316d54-bc77-4c5c-9707-8bba19986368" />
 
 The 3D printed parts — the levers, motor supports and platform— are available for download as print-ready .stl [files](https://github.com/user-attachments/files/28470932/Details.zip).
 
@@ -70,7 +70,7 @@ For centre balancing, the reference position is defined by the variables `rX` an
 For users who prefer graphical programming, a Simulink interface is also available for the BOPShield. This interface enables the creation of control algorithms using interconnected functional blocks and allows real-time experiments to be performed directly on the physical device. The implementation is based on the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware), which provides dedicated blocks for communication with the Arduino platform and access to the hardware resources of the BOPShield. 
 
 All necessary functions of the BOPShield are built into separate blocks available for use through the [Simulink Library](https://github.com/user-attachments/files/28471547/BOPShield.zip).
-<img width="750" height="450" alt="library" src="https://github.com/user-attachments/assets/0a28ce83-4eb7-441b-93f1-3b84781aa088" />
+<img width="500" height="300" alt="library" src="https://github.com/user-attachments/assets/0a28ce83-4eb7-441b-93f1-3b84781aa088" />
 
 The Simulink library for the BOPShield follows the same naming structure as the Arduino API. It contains separate input and output blocks, such as Reference Read, Sensor Read, Actuator Write MotorX, and Actuator Write MotorY. In addition, a complete block named BOPShield is available, representing the whole device in one Simulink block.
 
@@ -137,7 +137,7 @@ The schematic also includes two push-buttons used for selecting operating modes 
 
 An indicator LED together with a current-limiting resistor is included on the board to provide a visual indication that the system is powered and operating correctly. In addition, a potentiometer is connected to one of the analogue inputs of the Arduino. 
 
-<img width="700" height="450" alt="schema" src="https://github.com/user-attachments/assets/73c2650b-f02f-49ed-870b-6776bb6ad5d3" />
+<img width="600" height="350" alt="schema" src="https://github.com/user-attachments/assets/73c2650b-f02f-49ed-870b-6776bb6ad5d3" />
 
 ## <a name="parts"/>Parts
 To make an BOPShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
@@ -178,11 +178,11 @@ The main PCB forms the core of the device. It contains all user-interface compon
 A second, smaller PCB is dedicated to the touchscreen interface. This board contains the Molex connector and a JST connector. To avoid interfering with the motion of the platform and the ball, this adapter board is mounted underneath the touchscreen assembly.
 
 Download PCB [here](https://github.com/user-attachments/files/28477292/PCB.zip)
-<img width="800" height="500" alt="PCB" src="https://github.com/user-attachments/assets/ed801e2e-7bf7-4210-b4f9-e49e08b5fd80" />
+<img width="650" height="400" alt="PCB" src="https://github.com/user-attachments/assets/ed801e2e-7bf7-4210-b4f9-e49e08b5fd80" />
 
 
 # <a name="about"/>About
-This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2021/2022.
+This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2025/2026.
 
 ## <a name="authors"/>Authors
 * 3D-model design: Iryna Chalaia, Michal Paučo
