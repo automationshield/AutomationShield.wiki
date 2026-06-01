@@ -67,7 +67,7 @@ For centre balancing, the reference position is defined by the variables `rX` an
 
 
 ## <a name="simulink"/>Simulink API
-An even more intuitive tool for creating control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the core hardware functionality.
+For users who prefer graphical programming, a Simulink interface is also available for the BOPShield. This interface enables the creation of control algorithms using interconnected functional blocks and allows real-time experiments to be performed directly on the physical device. The implementation is based on the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware), which provides dedicated blocks for communication with the Arduino platform and access to the hardware resources of the BOPShield. 
 
 All necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
 
