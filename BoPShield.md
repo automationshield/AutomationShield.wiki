@@ -84,11 +84,12 @@ Feedback control enables the system to continuously compare the desired and actu
 
 The control task was implemented using two different feedback control approaches: a discrete PID controller and a Linear Quadratic Regulator with an integral action. Both controllers were designed to regulate the position of the ball on the platform and to ensure accurate tracking of predefined reference trajectories. 
 
-To evaluate the performance of the implemented controllers, experimental data were collected directly from the physical device and transmitted to MATLAB and Simulink for visualization and analysis. The measured X and Y coordinates of the ball were recorded throughout the experiments and subsequently plotted as trajectory graphs. These graphs provide a clear representation of the behaviour of the controlled system and allow the quality of trajectory tracking to be assessed. The following figures illustrate the motion of the ball obtained with the PID controller for each of the predefined operating modes implemented in the BOPShield library, including centre stabilization, circular trajectory tracking, and oval trajectory tracking.
-
-<img width="600" height="400" alt="c_pid" src="https://github.com/user-attachments/assets/45f5cafc-fc72-465f-b579-1c7ea200ec44" /> 
-<img width="600" height="400" alt="cir_PID" src="https://github.com/user-attachments/assets/4f177ccb-607b-4538-9798-a6ca98f862fe" />
-<img width="600" height="400" alt="o_PID" src="https://github.com/user-attachments/assets/88910fa1-1ee3-4a49-ad69-48ce75761e33" />
+To evaluate the performance of the implemented controllers, experimental data were collected directly from the physical device and transmitted to MATLAB and Simulink for visualization and analysis. The measured X and Y coordinates of the ball were recorded throughout the experiments and subsequently plotted as trajectory graphs. These graphs provide a clear representation of the behaviour of the controlled system and allow the quality of trajectory tracking to be assessed. The following figures illustrate the motion of the ball obtained with the PID and LQI for each of the predefined operating modes implemented in the BOPShield library, including centre stabilization, circular trajectory tracking, and oval trajectory tracking.
+| Trajectory | PID controller | LQ controller with integral action |
+|---|---|---|
+| Centre balancing | <img width="550" height="350" alt="c_pid" src="https://github.com/user-attachments/assets/45f5cafc-fc72-465f-b579-1c7ea200ec44" /> | <img width="550" height="350" alt="lq_c" src="https://github.com/user-attachments/assets/7765228b-5c78-4042-95ac-d4e24c79f939" /> |
+| Circular trajectory | <img width="550" height="350" alt="cir_PID" src="https://github.com/user-attachments/assets/4f177ccb-607b-4538-9798-a6ca98f862fe" /> | <img width="550" height="350" alt="lq_cir" src="https://github.com/user-attachments/assets/5ab20396-ad4c-42ae-869e-b46d47c66804" />|
+|Oval trajectory |<img width="550" height="350" alt="o_PID" src="https://github.com/user-attachments/assets/88910fa1-1ee3-4a49-ad69-48ce75761e33" />|<img width="550" height="350" alt="lq_ov" src="https://github.com/user-attachments/assets/339902e8-f24b-4b93-808a-e239e18a48c3" />|
 
 ## <a name="identification"/>System identification
 
