@@ -69,13 +69,13 @@ For centre balancing, the reference position is defined by the variables `rX` an
 ## <a name="simulink"/>Simulink API
 For users who prefer graphical programming, a Simulink interface is also available for the BOPShield. This interface enables the creation of control algorithms using interconnected functional blocks and allows real-time experiments to be performed directly on the physical device. The implementation is based on the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware), which provides dedicated blocks for communication with the Arduino platform and access to the hardware resources of the BOPShield. 
 
-All necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
+All necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/user-attachments/files/28471547/BOPShield.zip).
+<img width="750" height="450" alt="library" src="https://github.com/user-attachments/assets/0a28ce83-4eb7-441b-93f1-3b84781aa088" />
 
-The Simulink API custom library retains the naming convention and features for individual input and output blocks (`Reference Read`, `Actuator Write` and `Angle Read`) and a comprehensive block representing the entire device is also available ('AeroShield').
+The Simulink library for the BOPShield follows the same naming structure as the Arduino API. It contains separate input and output blocks, such as Reference Read, Sensor Read, Actuator Write MotorX, and Actuator Write MotorY. In addition, a complete block named BOPShield is available, representing the whole device in one Simulink block.
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/simulinkblocks.svg" width="700">
+Unlike standard MATLAB scripts, where the Arduino is often controlled from the computer, Simulink generates C/C++ code from the created block diagram. This code is then compiled and uploaded directly to the Arduino microcontroller. As a result, the control algorithm runs directly on the hardware. At the same time, Simulink can keep a connection between the computer and the microcontroller, which makes it possible to change controller parameters during experiments, display measured data, and log results in real time.
 
-In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Simulink](https://www.mathworks.com/downloads/) is transcribed into C/C++, then compiled to machine code and uploaded to the microcontroller unit (MCU). In other words, code is run directly on the microcontroller. Simulink not only transcribes the block schemes for hardware, it also maintains the connection between the development computer and MCU. This way controllers can be fine-tuned in a live session, or data may be displayed and logged conveniently.
 
 # <a name="examples"/>Examples
 
