@@ -128,7 +128,7 @@ The BOPShield is an open-source educational mechatronics platform developed as p
 
 As with all open-source projects, contributions and improvements from the community are welcome. Any modifications, optimizations, or additional features developed by users may help improve future versions of the BOPShield and expand its capabilities for education, experimentation, and control engineering research.
 ## <a name="circuit"/>Circuit design
-The electrical schematic of the BOPShield was designed using the free version of the DipTrace software. 
+The electrical schematic of the BOPShield was designed using the free version of the [DIPTrace](https://diptrace.com/). 
 The central component of the system is the resistive touchscreen. Since the touchscreen is equipped with a flexible flat cable (FFC), two connectors are used to interface it with the Arduino-based control system. A Molex connector is first used to adapt the touchscreen ribbon cable to a small adapter board. The signals are then routed through a JST connector, which converts them into individual wires that can be conveniently connected to the BOPShield PCB.
 
 The system is actuated by two servomotors connected directly to the output pins of the control board. To improve electrical stability and suppress voltage fluctuations caused by rapid current changes during motor movement, decoupling capacitors are connected in parallel with the servomotor power supply lines.
@@ -152,6 +152,7 @@ To make an BOPShield either on a PCB or on a breadboard you will need the follow
 | 6 × 6 mm Tactile Push Button | 2 |
 | JST XH 3-pin Connector | 2 |
 | Crimp Connector | 14 |
+| Hook-up wire, 22 AWG | 4 |
 | PCB | 1 |
 | DMS-MG90 Micro Servo | 2 |
 | LCD Touch Panel N010-0554-T241 | 1 |
@@ -165,25 +166,26 @@ To make an BOPShield either on a PCB or on a breadboard you will need the follow
 | M3 × 10 mm Screw | 1 |
 | M3 Nuts | 2 |
 | M2 Nuts | 6 |
+| Stackable header pins | 4 |
 
 Note that the total cost of the above components and thus of the entire AeroShield is no more than $50 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
-The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/gergelytakacs/AutomationShield/files/8824259/Scheme_AeroShield.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/files/8824254/PCB_AeroShield_gerber.zip).
+The BOPShield electronics are implemented using two custom printed circuit boards designed in DipTrace.
 
+The main PCB forms the core of the device. It contains all user-interface components and the circuitry required for communication with the Arduino board. In addition to its electrical functionality, the main PCB also serves as the structural base of the system. The mechanical components of the Ball-on-Plate mechanism, including the servomotors and support structure, are mounted directly onto this board, making it the central element of the entire device.
 
-The assembled shield is fixed mechanically and electrically to the Arduino board through stackable header pins. The location of the components is also illustrated in the PCB layout below. The pendulum body is attached through 4 pre-drilled holes made in the manufacturing process.  
+A second, smaller PCB is dedicated to the touchscreen interface. This board contains the Molex connector and a JST connector. To avoid interfering with the motion of the platform and the ball, this adapter board is mounted underneath the touchscreen assembly.
 
-<img width="400" alt="pcbFront" src="https://user-images.githubusercontent.com/92367957/171640017-257f9730-7933-43dc-b859-c6a584ab54bb.png">
-<img width="400" alt="pcbBack" src="https://user-images.githubusercontent.com/92367957/171640015-b1f4ba0d-4261-4057-9ce1-0551d9962055.png">
-<img width="250" alt="pcbBreakoutFront" src="https://user-images.githubusercontent.com/92367957/171640020-cb860d15-e6b9-4ddf-b16b-c4c352bc1ddb.png">
-<img width="250" alt="pcbBreakoutBack" src="https://user-images.githubusercontent.com/92367957/171640018-47f52e6f-9d3e-4d1f-ba76-3981ca17e30b.png">
+Download PCB [here](https://github.com/user-attachments/files/28477292/PCB.zip)
+<img width="800" height="500" alt="PCB" src="https://github.com/user-attachments/assets/ed801e2e-7bf7-4210-b4f9-e49e08b5fd80" />
+
 
 # <a name="about"/>About
 This shield was designed and created as a bachelor's thesis at the Institute of Automation, Measurement and Applied Informatics. The Institute belongs to the Faculty of Mechanical Engineering (FME), Slovak University of Technology in Bratislava in 2021/2022.
 
 ## <a name="authors"/>Authors
-* 3D-model design: Peter Tibenský
-* Hardware design: Ján Boldocký, Erik Mikuláš, Denis Skokan, Peter Tibenský, Anna Vargová, Dávid Vereš, Tadeas Vojtko and Gergely Takács
-* Software design: Peter Tibenský, Anna Vargová and Gergely Takács
-* Wiki documentation: Peter Tibenský, Erik Mikuláš and Gergely Takács
+* 3D-model design: Iryna Chalaia, Michal Paučo
+* Hardware design: Iryna Chalaia, Michal Paučo, Martin Gulan
+* Software design: Iryna Chalaia, Michal Paučo, Martin Gulan
+* Wiki documentation: Iryna Chalaia
