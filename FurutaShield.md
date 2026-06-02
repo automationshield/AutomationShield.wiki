@@ -17,16 +17,30 @@
 # <a name="intro"/>Introduction
 The FurutaShield belongs to the family of control engineering education devices for Arduino that form a part of the [AutomationShield](https://www.automationshield.com) project. 
 
-The FurutaShield is based on an Arduino development board with a standard R3 pinout. The device consists of a custom PCB (b) carrying a 3D-printed main body (c) that holds the stepper motor(d). The pendulum is formed by horizontal (h) and vertical (j) carbon rods joined by a 3D-printed elbow (i). The horizontal arm is coupled to the motor shaft through a second elbow (e), which also carries a magnetic encoder (f) for position measurement. A 3D-printed component (k) at the end of the vertical rod holds an additional mass (l), improving modularity. While the vertical pendulum rotates freely, the horizontal arm is in this version constrained by the sensor cable length.
+## Mechanical Assembly
+
+The FurutaShield is based on an Arduino-compatible development board with a standard R3 pinout. The main structure consists of a custom PCB (b), on which the 3D-printed main body (c) is mounted. This body supports the stepper motor (d).
+
+The pendulum mechanism consists of two carbon-fiber rods:
+
+- the horizontal rod (i),
+- the vertical pendulum rod (k).
+
+These rods are connected by a 3D-printed elbow (j). The horizontal arm is coupled to the motor shaft through a second 3D-printed elbow (e), which uses two bearings to support the horizontal carbon-fiber rod.
+
+The magnetic encoder breakout board (g), together with its 3D-printed cover (f), is mounted on the motor-side elbow and is used for position measurement. At the end of the horizontal carbon-fiber rod, a 3D-printed magnet holder (e1) contains the magnet used for measuring the arm position.
+
+A 3D-printed component (l) is mounted at the end of the vertical pendulum rod and holds an additional mass (m). In this prototype, the additional mass is an M8 heat-set insert. This makes the pendulum easier to modify and tune for different experiments.
+
+In this version, the vertical pendulum can rotate freely. The horizontal arm is constrained by the length of the sensor cable.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b8f5df54-631d-4cef-9f1f-9fb36591d19c" alt="test">
+<img width="600"  alt="FurutaShield_rev" src="https://github.com/user-attachments/assets/d409f993-597e-4566-a9c1-612527b18da7" />
 </p>
 
 
-
-
-The 3D printed parts — the main body, elbows, mass holder — are available for download as print-ready .stl [files](****). 
+The 3D printed parts — the main body, elbows, mass holder — are available for download as print-ready .stl 
+[files](https://github.com/user-attachments/files/28520879/FurutaShield_STL.zip).
 
  
 # <a name="api"/>Application programming interface
