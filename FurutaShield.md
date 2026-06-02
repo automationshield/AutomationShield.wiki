@@ -258,7 +258,7 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 Note that the total cost of the above components and thus of the entire FurutaShield is no more than $40 excluding labor, postage and soldering material.
 
 ## <a name="pcb"/>PCB
-The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout can be downloaded [here](https://github.com/user-attachments/files/24471120/FurutaShield_PCB.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/gergelytakacs/AutomationShield/files/8824254/PCB_AeroShield_gerber.zip).
+The printed circuit board was also designed in the freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer. The DIPTrace PCB layout can be downloaded [here](https://github.com/user-attachments/files/28521377/FurutaShield_PCB.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/user-attachments/files/28521411/FurutaShield_gerber.zip).
 
 <img src="https://github.com/user-attachments/assets/892a8a11-ef0c-422a-9b8b-f36fec8a08d8" alt="BreakBoard" width="900">
 
