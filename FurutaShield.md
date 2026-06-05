@@ -38,6 +38,12 @@ In this version, the vertical pendulum can rotate freely. The horizontal arm is 
 <img width="600"  alt="FurutaShield_rev" src="https://github.com/user-attachments/assets/d409f993-597e-4566-a9c1-612527b18da7" />
 </p>
 
+A printable soldering reference sheet is available for download:
+[FurutaShield_soldering_sheet.pdf](https://github.com/user-attachments/files/28654014/FurutaShield_soldering_sheet.pdf)
+
+
+Feel free to print this file and use it as a checklist when preparing the components or while soldering the FurutaShield PCB and the magnetic encoder breakout board. The sheet contains the component values for the top side of the main PCB, as well as the required CW solder jumper configuration and AS1 orientation for the breakout board.
+
 > **Note:** The small trimmer potentiometer marked as `R1` is used to set the DRV8825 motor current limit. It is not used for changing the arm reference position.
 >
 > The current limit can be adjusted by measuring the DRV8825 reference voltage `VREF` and using the following relation:
@@ -56,6 +62,8 @@ In this version, the vertical pendulum can rotate freely. The horizontal arm is 
 
 The 3D printed parts — the main body, elbows, mass holder — are available for download as print-ready .stl 
 [files](https://github.com/user-attachments/files/28520879/FurutaShield_STL.zip).
+
+> **Important:** Before running any control example, perform the self-test described in the [Self-test before the first run](#self-test-before-the-first-run) section. This verifies the pendulum sensor direction and the motor phase connection.
 
  
 # <a name="api"/>Application programming interface
@@ -126,9 +134,53 @@ To control the FurutaShield from MATLAB/Simulink, we provide a set of built-in b
 
 <img src="https://github.com/user-attachments/assets/65dcb149-e1e9-435d-b6e6-47e4c71f52cc" alt="BreakBoard" width="800">
 
+
+
+
+
+
 # <a name="examples"/>Examples
 
+
+## Self-test before the first run
+
+
+Before running any control example with the FurutaShield, it is strongly recommended to perform the self-test. The self-test allows the user to check the pendulum sensor direction and the stepper motor direction before closing the feedback loop.
+
+During the self-test, the user can choose whether to test the sensor or the motor.
+
+#### Sensor test
+
+During the sensor test, the motor remains disabled. Move the pendulum manually in the counter-clockwise direction and observe the measured pendulum angle in the Serial Monitor.
+
+When the pendulum moves toward the upright position, the measured angle should approach zero. After crossing the upright position, the angle should continue to negative values.
+
+If the angle changes in the opposite direction, the AS5600 breakout board is most likely configured with the wrong rotation direction. In this case, check whether the middle unmarked solder jumper pad on the breakout board is soldered to the pad marked `CW`.
+
+#### Motor test
+
+During the motor test, it is recommended to remove the complete rotary arm from the motor shaft for safety.
+
+At the beginning of the test, the motor shaft should rotate counter-clockwise when viewed from above. It should then reverse direction and rotate clockwise.
+
+If the motor rotates in the opposite direction, the motor phases are most likely connected incorrectly. This can usually be fixed by swapping the wires of one motor phase only, either `A+` with `A-`, or `B+` with `B-`. Do not swap both phases at the same time, since this would keep the rotation direction unchanged.
+
 ## <a name="control"/>Feedback control
+
+## Feedback control
+
+The following examples demonstrate feedback control of the FurutaShield using model predictive control. The experiments were implemented in the Arduino IDE using the C/C++ API of the AutomationShield library. The real-time execution is handled by the interrupt-driven sampling subsystem, which periodically reads the sensors, computes the control action, and updates the stepper motor command.
+
+The control task consists of stabilizing the rotary inverted pendulum in its unstable upright equilibrium. Since the pendulum naturally rests in the downward position, the experiment first uses the built-in swing-up controller. After the pendulum reaches the neighborhood of the upright position, the controller is switched to the stabilizing MPC algorithm.
+
+Two MPC-based examples are available. The explicit MPC example uses a control law precomputed offline and stored directly on the microcontroller. This allows very fast online evaluation, since no optimization problem has to be solved during real-time operation. The implicit MPC example solves the quadratic programming problem online at each sampling instant using the `qpOASES` solver. This approach is computationally more demanding, but provides greater flexibility.
+
+Both implementations are based on the discrete-time linear model of the Furuta pendulum obtained by linearizing the nonlinear model around the upright equilibrium. The controller uses the measured arm and pendulum angles and computes the angular acceleration command for the stepper motor. The command is then applied through the standard FurutaShield actuator interface.
+
+The arm reference can be adjusted manually using the large through-hole potentiometer on the shield. This allows the user to slightly shift the desired rotary arm position while the pendulum remains balanced.
+
+The figure below shows the result of the real-time MPC experiment. The pendulum is swung up from the stable downward position and then stabilized in the upright position using the MPC controller.
+
 <img width="100%"  alt="MPC_priebehy" src="https://github.com/user-attachments/assets/38ce90a7-7ba3-41cf-8ed5-19bc252e9c86" />
 
 ## <a name="identification"/>System identification
@@ -258,7 +310,7 @@ It is necessary to power the stepper motor from an external 9 V supply. The step
 ## <a name="parts"/>Parts
 To make an FurutaShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
-| part      | name                | Type/Value/Note                                                                 | PCS   |
+| Part      | Name                | Type/Value/Note                                                                 | PCS   |
 |---------- |-------------------- |----------------------------------------------------------------------------------|-------|
 | PCB (shield + breakout)  | (b),(g)                 | FR4, 2 layer, 1.6 mm thick                                | 1     |
 | Motor     | (d), M              | NEMA 17 stepper, 1.8 deg, 42×42×23 mm, 21×Ø5 mm shaft                            | 1     |
@@ -284,6 +336,7 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 | Capacitor  | C7                 | 100 µF, THT, 11 × Ø5 mm                                                           | 1     |
 | Diode      | D1                 | 1N4001 (DO-214), 50 V, 1 A                                                        | 1     |
 | Connector  | J1,M1              | JST-XH male, 2.54 mm pitch, 4-pin                                                 | 2     |
+| Arduino headers | -             | Arduino R3 shield headers, 1×6, 2 pcs 1×8, 1×10, 2.54 mm pitch                        | 1     |
 | Magnetic encoder| AS1           | AS5600, 12-bit on-axis magnetic rotary position sensor   (Breakout)               | 1     |
 | Capacitor  | C1                 | 100 nF, SMD 0805                                         (Breakout)               | 1     |
 | Capacitor  | C2                 | 10 nF, SMD 0805                                          (Breakout)               | 1     |
