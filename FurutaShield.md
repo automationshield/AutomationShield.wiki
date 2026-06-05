@@ -38,6 +38,21 @@ In this version, the vertical pendulum can rotate freely. The horizontal arm is 
 <img width="600"  alt="FurutaShield_rev" src="https://github.com/user-attachments/assets/d409f993-597e-4566-a9c1-612527b18da7" />
 </p>
 
+> **Note:** The small trimmer potentiometer marked as `R1` is used to set the DRV8825 motor current limit. It is not used for changing the arm reference position.
+>
+> The current limit can be adjusted by measuring the DRV8825 reference voltage `VREF` and using the following relation:
+>
+> `Current limit = VREF × 2`
+>
+> or equivalently:
+>
+> `VREF = Current limit / 2`
+>
+> For example, for a motor phase current limit of 1 A, the reference voltage should be set to:
+>
+> `VREF = 1 A / 2 = 0.5 V`
+>
+> The voltage should be measured between `GND` and the `VREF` point of the trimmer potentiometer. On this PCB, the `VREF` point corresponds to the trimmer terminal oriented toward the center of the board. Do not use the current shown by the power supply as the motor phase current, since it does not correspond directly to the coil current.
 
 The 3D printed parts — the main body, elbows, mass holder — are available for download as print-ready .stl 
 [files](https://github.com/user-attachments/files/28520879/FurutaShield_STL.zip).
@@ -45,17 +60,31 @@ The 3D printed parts — the main body, elbows, mass holder — are available fo
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automationshield/automationshield). This library includes header files for all available devices from the AutomationShield family. The `FurutaShield.h` header file contains the forward declaration of the `FurutaShield` for hardware interface methods. An `FurutaShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automationshield/automationshield). This library includes header files for all available devices from the AutomationShield family. The `FurutaShield.h` header file contains the forward declaration of the `FurutaShield` for hardware interface methods. An `FurutaShield` object is initialized from within this header. After including the header, the system can be started by calling the
 
-`FurutaShield.begin(int microstepp = 32);`
+`FurutaShield.begin(int microstep = 32);`
 
-method, which sets the analog reference to external. This way the 3.3V rail connected to the reference pin acts as the maximum for the 10-bit built-in ADC ensuring compatibility with non-AVR boards. The method also calls the Wire library for the I<sup>2</sup>C bus functionality required for the sensor.In addition to this, the method also configures the stepper motor microstepping, with the default value of 32 dividing each full step into 32 smaller steps, which increases angular resolution and enables smoother motion.
-The initialization also triggers the calibration routine:  
+method. This method sets the analog reference to external, so the 3.3 V rail connected to the reference pin acts as the maximum voltage for the 10-bit built-in ADC, ensuring compatibility with non-AVR boards. It also initializes the Wire library for the I<sup>2</sup>C bus functionality required by the sensor.
+
+In addition, the method configures the stepper motor microstepping. The default value is 32, meaning that each full motor step is divided into 32 smaller microsteps. This increases the angular resolution and enables smoother motion. The available microstepping values are listed in the following table:
+
+
+| Function argument | Microstepping mode |
+|:---:|:---:|
+| `1` | Full step |
+| `2` | 1/2 step |
+| `4` | 1/4 step |
+| `8` | 1/8 step |
+| `16` | 1/16 step |
+| `32` | 1/32 step |
+
+The initialization also triggers the calibration routine:
 
 `FurutaShield.calibrate();`
 
-During calibration, the current sensor reading is stored as the zero reference corresponding to the pendulum’s stable equilibrium position. This ensures that subsequent measurements are always expressed relative to this reference. Similarly, for the arm, the zero reference is stored at its initial position, since there are no end-stop sensors to detect its mechanical limits.
- 
+During calibration, the current pendulum sensor reading is stored as the reference value corresponding to the stable downward equilibrium position. This reference is then used to express subsequent pendulum angle measurements relative to the desired coordinate system, where the upright position corresponds to the zero angle. Similarly, for the arm, the zero reference is stored at its initial position, since no end-stop sensors are used to detect its mechanical limits.
+
+For successful stabilization of the pendulum in the upright position, make sure that the pendulum remains stationary in the downward position during the entire system initialization stage.
 
 The angular positions of both the rotary arm and the pendulum can be retrieved with:  
 
@@ -80,21 +109,27 @@ Since the primary objective is to stabilize the pendulum in the upright position
 This function provides a built-in swing-up controller, eliminating the need to implement such logic manually.  
 It drives the pendulum from the downward position toward the upright equilibrium, after which the control can be switched to the stabilization algorithm.  
 
-Once the pendulum is balanced, it is also possible to adjust the reference position of the rotary arm manually.  
-The shield includes a built-in potentiometer, and its current setting can be read by  
+Once the pendulum is balanced, it is also possible to adjust the reference position of the rotary arm manually. The shield includes a large through-hole potentiometer intended for user adjustment. Its current setting can be read by
 
 `r = FurutaShield.referenceRead();`
 
-Here, a value of 50\% corresponds to the arm’s zero reference angle, while values below or above 50\% shift the reference point accordingly.
+Here, a value of 50% corresponds to the arm zero reference angle, while values below or above 50% shift the reference point accordingly.
+
+Make sure to use the large through-hole potentiometer for this adjustment. The small trimmer potentiometer marked as `R1`, which can only be adjusted with a screwdriver, is not intended for setting the arm reference during normal operation.
+
+
 ## <a name="simulink"/>Simulink API
+
 Using Simulink to control the FurutaShield can be more intuitive than programming in C/C++, thanks to the visual representation of closed-loop experiments. This requires installing the Simulink Support Package for Arduino Hardware, which supplies blocks interfacing with the core hardware functionality.
 
-To control the FurutaShield from MATLAB/Simulink, we provide a set of built-in blocks. Users can either build the model from separate blocks `Actuator Write`, `Sensor Read` and `Reference Read` or exploit a single block, `FurutaShield`, interfacing the entire device..
+To control the FurutaShield from MATLAB/Simulink, we provide a set of built-in blocks. Users can either build the model from separate blocks `Actuator Write`, `Sensor Read` and `Reference Read` or exploit a single block, `FurutaShield`, interfacing the entire device.
+
 <img src="https://github.com/user-attachments/assets/65dcb149-e1e9-435d-b6e6-47e4c71f52cc" alt="BreakBoard" width="800">
 
 # <a name="examples"/>Examples
 
 ## <a name="control"/>Feedback control
+<img width="100%"  alt="MPC_priebehy" src="https://github.com/user-attachments/assets/38ce90a7-7ba3-41cf-8ed5-19bc252e9c86" />
 
 ## <a name="identification"/>System identification
 The nonlinear equations of motion of the rotary inverted pendulum, derived via the Euler–Lagrange equations, are:
@@ -192,7 +227,9 @@ The linearized continuous-time model is converted to discrete time using MATLAB�
 |Gravitational acceleration ($g$)|$9.81\mkern6mu m\cdot s^{-1} $|
 |Inertia of the pendulum ($I_1$)|$0.0293\mkern6mu kg\cdot m^2 $|
 
-The ready-to-run example \code{FurutaShield\_Graybox.m}loads experimental data together with initial parameter estimates and updates these parameters to construct a grey-box model of the system. Identification data are taken from the swing-up phase to excite a wide operating range and expose the system’s nonlinearities. The grey-box identification is carried out in MATLAB’s System Identification Toolbox using an appropriate search method. To this end, we use the nonlinear ODEs in \eqref{eq:diff} as the model structure. The resulting model matches the experimental data closely, achieving fits (see Fig. \ref{fig:comparison}) of 94.6\% for \(y_1\) and 90.6\% for \(y_2\).
+The ready-to-run example \code{FurutaShield\_Graybox.m}loads experimental data together with initial parameter estimates and updates these parameters to construct a grey-box model of the system. Identification data are taken from the swing-up phase to excite a wide operating range and expose the system’s nonlinearities. The grey-box identification is carried out in MATLAB’s System Identification Toolbox using an appropriate search method. To this end, we use the nonlinear ODEs as the model structure. The resulting model matches the experimental data closely, achieving fits of 94.6\% for ($y_1$) and 90.6\% for ($y_2$).
+
+<img width="616" height="354" alt="Greybox" src="https://github.com/user-attachments/assets/41536eb1-beb9-4c07-866c-74ec9a02f0c1" />
 
 
 <figure id="fig:comparison">
@@ -223,23 +260,23 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 
 | part      | name                | Type/Value/Note                                                                 | PCS   |
 |---------- |-------------------- |----------------------------------------------------------------------------------|-------|
-| PCB       | (b)                 | FR4, 2 layer, 1.6 mm thick                                                       | 1     |
+| PCB (shield + breakout)  | (b),(g)                 | FR4, 2 layer, 1.6 mm thick                                | 1     |
 | Motor     | (d), M              | NEMA 17 stepper, 1.8 deg, 42×42×23 mm, 21×Ø5 mm shaft                            | 1     |
-| Magnetic encoder | (f)          | AS5600, 12-bit on-axis magnetic rotary position sensor                           | 1     |
-| Plastic ball bearings | (g)     | IGUS BB-694-B180-30-ES                                                            | 2     |
-| Carbon rod | (h)                | 100 mm long, circular cross-section Ø4 mm × Ø3 mm, stock length 1 m              | 0.1   |
-| Carbon rod | (j)                | 120 mm long, circular cross-section Ø4 mm × 3 mm, stock length 1 m               | 0.12  |
-| 3D printed parts | (c),(e),(i),(k) | PETG print, 49 g filament, print time 5 h 37 min                               | 4     |
-| Additional weight | (l)          | Custom washer                                                                      | 1     |
+| Magnetic encoder | (g)          | AS5600, 12-bit on-axis magnetic rotary position sensor                           | 1     |
+| Magnetic disc | -               | ∅6mm, 2.5mm thick                                                                | 1     |
+| Plastic ball bearings | (h)     | 5x11x4mm MR115                                                                   | 2     |
+| Carbon rod | (i)                | 100 mm long, circular cross-section Ø5 mm × Ø3 mm, stock length 1 m              | 0.1   |
+| Carbon rod | (k)                | 120 mm long, circular cross-section Ø5 mm × Ø3 mm, stock length 1 m              | 0.12  |
+| 3D printed parts | (c),(e),(e1),(j),(l) | PETG print, 49 g filament, print time 5 h 37 min                         | 5     |
 | Motor driver | U1                | 2.5 A bipolar stepper motor driver, DRV8825PWP (A 595-DRV8825PWP)                | 1     |
-| Potentiometer | POT1             | 10 kΩ, CA14                                                                       | 1     |
-| Turning knob | -                 | 5 mm × 18.7 mm, e.g. ACP 14187-NE                                                 | 1     |
-| Potentiometer | POT2             | 10 kΩ, 100 mΩ, SMD                                                                | 1     |
-| Resistor   | R1                 | 100 Ω, 1%, SMD 0805                                                               | 1     |
+| Potentiometer | POT1             | 10 kΩ, CA14                                                                      | 1     |
+| Turning knob | -                 | 5 mm × 18.7 mm, e.g. ACP 14187-NE                                                | 1     |
+| Potentiometer | R1             | 10 kΩ,  SMD, 3305SMD-10K                                                           | 1     |
 | Resistor   | R2,R3              | 100 mΩ, 1%, SMD 0805                                                              | 3     |
 | Resistor   | R4                 | 1.5 kΩ, 5%, SMD 0805                                                              | 1     |
 | Resistor   | R5                 | 10 kΩ, 5%, SMD 0805                                                               | 2     |
 | Resistor   | R6,R7              | 4.7 Ω, 5%, SMD 0805                                                               | 1     |
+| Resistor   | R8                 | 100 Ω, 1%, SMD 0805                                                               | 1     |
 | Capacitor  | C1                 | 4.7 µF, SMD 0805                                                                  | 1     |
 | Capacitor  | C2,C3,C5           | 0.1 µF, 50 V, SMD 0805                                                            | 3     |
 | Capacitor  | C4                 | 10 nF, SMD 0805                                                                   | 1     |
@@ -247,12 +284,18 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 | Capacitor  | C7                 | 100 µF, THT, 11 × Ø5 mm                                                           | 1     |
 | Diode      | D1                 | 1N4001 (DO-214), 50 V, 1 A                                                        | 1     |
 | Connector  | J1,M1              | JST-XH male, 2.54 mm pitch, 4-pin                                                 | 2     |
+| Magnetic encoder| AS1           | AS5600, 12-bit on-axis magnetic rotary position sensor   (Breakout)               | 1     |
+| Capacitor  | C1                 | 100 nF, SMD 0805                                         (Breakout)               | 1     |
+| Capacitor  | C2                 | 10 nF, SMD 0805                                          (Breakout)               | 1     |
 | Jumper cable (sensor) | -       | 4-pin, min. 25 cm                                                                 | 1     |
 | Jumper cable (motor)  | -       | 4-pin, min. 10 cm                                                                 | 1     |
 | Header     | -                  | JST-XH female, 2.54 mm pitch                                                      | 2     |
-| Screws     | -                  | DIN 912: 8 pcs M3×5, 6 pcs M3×10, 1 pcs M2×10                                     | 15    |
-| Nuts       | -                  | DIN 934, M2                                                                       | 1     |
-| Heat Insert| -                  | BN 1052, M3                                                                       | 2     |
+| Screws     | -                  | DIN 912:  M3×5,                                                                   | 5     |
+| Screws     | -                  | DIN 912:  M3×15,                                                                  | 1     |
+| Screws     | -                  | DIN 912:  M3×20,                                                                  | 4     |
+| Heat Insert| -                  | BN 1052, M3                                                                       | 6     |
+| Heat Insert| (m)                | BN 1052, M8                                                                       | 1     |
+
 
 
 Note that the total cost of the above components and thus of the entire FurutaShield is no more than $40 excluding labor, postage and soldering material.
