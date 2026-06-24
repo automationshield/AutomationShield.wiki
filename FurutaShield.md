@@ -327,7 +327,7 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 | Resistor   | R2,R3              | 100 mΩ, 1%, SMD 0805                                                              | 3     |
 | Resistor   | R4                 | 1.5 kΩ, 5%, SMD 0805                                                              | 1     |
 | Resistor   | R5                 | 10 kΩ, 5%, SMD 0805                                                               | 2     |
-| Resistor   | R6,R7              | 4.7 Ω, 5%, SMD 0805                                                               | 1     |
+| Resistor   | R6,R7              | 4.7 kΩ, 5%, SMD 0805                                                               | 1     |
 | Resistor   | R8                 | 100 Ω, 1%, SMD 0805                                                               | 1     |
 | Capacitor  | C1                 | 4.7 µF, SMD 0805                                                                  | 1     |
 | Capacitor  | C2,C3,C5           | 0.1 µF, 50 V, SMD 0805                                                            | 3     |
