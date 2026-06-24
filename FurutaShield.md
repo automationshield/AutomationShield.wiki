@@ -343,9 +343,9 @@ To make an FurutaShield either on a PCB or on a breadboard you will need the fol
 | Jumper cable (sensor) | -       | 4-pin, min. 25 cm                                                                 | 1     |
 | Jumper cable (motor)  | -       | 4-pin, min. 10 cm                                                                 | 1     |
 | Header     | -                  | JST-XH female, 2.54 mm pitch                                                      | 2     |
-| Screws     | -                  | DIN 912:  M3×5,                                                                   | 5     |
+| Screws     | -                  | DIN 912:  M3×8,                                                                   | 5     |
 | Screws     | -                  | DIN 912:  M3×15,                                                                  | 1     |
-| Screws     | -                  | DIN 912:  M3×20,                                                                  | 4     |
+| Screws     | -                  | DIN 912:  M3×25,                                                                  | 4     |
 | Heat Insert| -                  | BN 1052, M3                                                                       | 6     |
 | Heat Insert| (m)                | BN 1052, M8                                                                       | 1     |
 
