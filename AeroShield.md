@@ -37,7 +37,7 @@ The 3D printed parts â€” the main body, elbow, motor holder and magnet holder â€
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/gergelytakacs/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automatonshield/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
 
 `AeroShield.begin();`
 
@@ -95,7 +95,7 @@ The operation of the MATLAB API is otherwise completely identical to the Arduino
 ## <a name="simulink"/>Simulink API
 An even more intuitive tool for creating control loops and perform live experiments is the Simulink API for the AeroShield. It utilizes the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware) which supplies algorithmic units in blocks that access the core hardware functionality.
 
-All necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/gergelytakacs/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
+All necessary functions of the AeroShield are built into separate blocks available for use through the [Simulink Library](https://github.com/automationshield/AutomationShield/blob/master/simulink/AeroLibrary.slx) (see figure below) and may be combined with all the other available blocks to create feedback control applications.
 
 The Simulink API custom library retains the naming convention and features for individual input and output blocks (`Reference Read`, `Actuator Write` and `Angle Read`) and a comprehensive block representing the entire device is also available ('AeroShield').
 
