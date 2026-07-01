@@ -74,7 +74,6 @@ Finally, a reference angle set by the user is acquired from the potentiometer by
 
 which returns the position of the potentiometer runner as a floating point scaled to 0-100%.
 
-<img src="ttps://user-images.githubusercontent.com/92367957/171638842-b0134654-f1c3-43b4-a338-6470c7ce974f.png" width="600"> 
 
 
 
@@ -100,7 +99,9 @@ All necessary functions of the AeroShield are built into separate blocks availab
 
 The Simulink API custom library retains the naming convention and features for individual input and output blocks (`Reference Read`, `Actuator Write` and `Angle Read`) and a comprehensive block representing the entire device is also available ('AeroShield').
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/simulinkblocks.svg" width="700">
+<p align="center">
+<img width="697" height="138" alt="simulinkblocks" src="https://github.com/user-attachments/assets/d5f3d817-a44a-4bf2-842c-830f1c2cf695" />
+</p>
 
 In direct contrast with the way MATLAB handles Arduinos, the block scheme in [Simulink](https://www.mathworks.com/downloads/) is transcribed into C/C++, then compiled to machine code and uploaded to the microcontroller unit (MCU). In other words, code is run directly on the microcontroller. Simulink not only transcribes the block schemes for hardware, it also maintains the connection between the development computer and MCU. This way controllers can be fine-tuned in a live session, or data may be displayed and logged conveniently.
 
@@ -111,11 +112,15 @@ The following sample examples were implemented in both Arduino IDE and Simulink 
 
 Let us start with PID control, since it most certainly forms an important part of any fundamental control course. The discrete PID controller assumed in this demonstration was hand-tuned. The figure below shows the result of its real-time implementation in Arduino IDE with the help of API, plotted in MATLAB. The aeropendulum tracks the desired angle reference, set manually using the potentiometer, swiftly and accurately. The example uses the PID framework from Automation-Shield to aid the learning progress of beginners even more.
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldPID.svg" width="700">
+<p align="center">
+<img width="900" alt="aeroshieldPID" src="https://github.com/user-attachments/assets/0edb99e5-05fe-4258-a3e8-d76960989dbb" />
+</p>
 
 Another example demonstrates the state-feedback control, in particular a linear-quadratic regulator (LQR). To design it, we used the state-space model obtained from the identification example, linearized around the angle of 45°. The controller was implemented using Simulink API, assuming calculation of angular velocity from position measurements via a finite difference method. The resulting control performance is beyond sufficient. As shown in figure below, the linear controller copes well with tracking reference output signal ranging from 20° to 75°, i.e. even far from the linearization point of the model itself.
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/aeroshieldLQR.svg" width="700">
+<p align="center">
+<img width="900" alt="aeroshieldLQR" src="https://github.com/user-attachments/assets/defa317c-aba3-4019-b62a-b26b92719562" />
+</p>
 
 ## <a name="identification"/>System identification
 
@@ -128,8 +133,9 @@ where $m$ and $l$ denote the pendulum's mass and length, respectively, $g$ denot
 The worked example `AeroShield_Ident_Greybox.m` <!--LINK-->takes the experimental data and searches for the unknown parameters of the first-principle model based on both, nonlinear and linearized and state-space representation of the aforementioned ODE. 
 The input-output data for system identification were obtained by applying an amplitude-modulated pseudo-random binary sequence (APRBS) excitation signal. The unknown parameters are then found by a grey-box estimation procedure utilizing an appropriate search method implemented in MATLAB's System Identification Toolbox. The resulting models provide a very good match to the measured data as indicated in the figure below. 
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/identification.svg" width="700">
-
+<p align="center">
+<img width="900"  alt="identification" src="https://github.com/user-attachments/assets/51332163-6078-4334-ab47-2275e4894386" />
+</p>
 
 # <a name="hardware"/>Detailed hardware description
 The AeroShield is an open hardware product, you are free to make your own device. If you come up with improvements, please let us know so we can improve our design as well. The discussion below should help you to improvise a similar setup for experimentation on a breadboard or perforation board. You may even order a professionally made PCB by a PCB fabrication service.
@@ -138,8 +144,9 @@ The AeroShield is an open hardware product, you are free to make your own device
 
 Following the electronic schematics, the voltage for the motor **M1** is supplied from an external source through the barrel jack connector on the Arduino board, while the power supplied to motor is controlled by the low-side MOSFET transistor **Q1** which receives a PWM signal from Arduino pin D5 through the \SI{1000}{\ohm} current limiting resistor. Floating states are handled by a 10kΩ pull-down resistor **R9**, while a diode **D1** ensures back electromotive-force (EMF) protection. Operating voltage of the motor is 3.7V, hence a buck-down converter **U1** steps down the voltage using resistors **R1**, **R2** and **R3**, capacitors **C1** and **C2**, and coil **L1** layout. The microchip **U2** is responsible for measurement of the current drawn by the motor, by comparing the voltage drop across the shunt resistor **R4**. There is also a 10kΩ pull-down resistor **R5** on the output of the current monitor, and the VIN+ and V+ pins feature filter capacitors **C3** and **C4**. The magnetic encoder is integrated into the breakout PCB with two capacitors, and connected to the I2C bus connectors of the Arduino (SDA, SCL). Finally, there is a potentiometer **POT1** with a small plastic shaft that may be used to manually set the desired reference angle signal. The electronic schematics was designed in the free version of [DIPTrace](https://diptrace.com/). You may download the circuit schematics of the AeroShield from [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/AeroShield-r3.1/AeroShield_electrical_scheme_vR3.1.zip).
 
-<img src="https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/fig/Aero/scheme.svg" width="700">
-
+<p align="center">
+<img width="900" alt="scheme" src="https://github.com/user-attachments/assets/dc1b273f-63d9-4890-9187-260d7951aedb" />
+</p>
 
 ## <a name="parts"/>Parts
 To make an AeroShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
