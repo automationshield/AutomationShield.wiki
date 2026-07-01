@@ -27,7 +27,7 @@ The AeroShield is based on an Arduino development board with a standard R3 pinou
 <img width="450" alt="aero_cut" src="https://github.com/user-attachments/assets/5dd71b81-b59f-4568-9628-01ea27a55444" />
 </p>
 
-The 3D printed parts — the main body, elbow, motor holder and magnet holder — are available for download as print-ready .stl [files](https://github.com/automationshield/AutomationShield-Hardware/releases/download/AeroShield-r3.1/AutomationShield-Hardware-AeroShield-r3.1.zip). 
+The 3D printed parts — the main body, elbow, motor holder and magnet holder — are available for download as print-ready .stl [files](https://github.com/automationshield/AutomationShield-Hardware/releases/download/AeroShield-r3.1/AeroShield_3D_parts_STL_vR.1.zip). 
 
 
 
