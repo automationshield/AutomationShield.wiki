@@ -132,7 +132,7 @@ If you are not familiar with Git, please download the latest release of the libr
 For those who wish to use Git, this repository contains submodules. Therefore, use:
 
 ```bash
-git clone --recursive git://github.com/automationshield/automationshield.git
+git clone --recurse-submodules https://github.com/automationshield/automationshield
 ```
 
 to clone the repository together with its submodules.
