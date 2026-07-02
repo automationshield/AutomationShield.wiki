@@ -37,7 +37,7 @@ The 3D printed parts — the main body, elbow, motor holder and magnet holder �
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automatonshield/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
+The application programming interface (API) serving the device is written in C/C++ and is integrated into the open-source [AutomationShield Arduino library](https://github.com/automationshield/AutomationShield). This library includes header files for all available devices from the AutomationShield family. The `AeroShield.h` header file contains the forward declaration of the `AeroClass` for hardware interface methods. An `AeroShield` object is initialized from within this header. After including the header, the system can be simply started by calling the
 
 `AeroShield.begin();`
 
@@ -219,4 +219,4 @@ This shield was designed and created as a bachelor's thesis at the Institute of 
 * 3D-model design: Peter Tibenský
 * Hardware design: Ján Boldocký, Erik Mikuláš, Denis Skokan, Peter Tibenský, Anna Vargová, Dávid Vereš, Tadeas Vojtko and Gergely Takács
 * Software design: Peter Tibenský, Anna Vargová and Gergely Takács
-* Wiki documentation: Peter Tibenský, Erik Mikuláš and Gergely Takács
+* Wiki documentation: Michal Paučo, Peter Tibenský, Erik Mikuláš and Gergely Takács
