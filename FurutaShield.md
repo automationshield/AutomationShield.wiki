@@ -311,15 +311,15 @@ It is necessary to power the stepper motor from an external 9 V supply. The step
 To make an FurutaShield either on a PCB or on a breadboard you will need the following parts or their similar equivalents:
 
 | Part      | Name                | Type/Value/Note                                                                 | PCS   |
-|---------- |-------------------- |----------------------------------------------------------------------------------|-------|
+|---------- |:--------------------: |----------------------------------------------------------------------------------|:-------:|
 | PCB (shield + breakout)  | (b),(g)                 | FR4, 2 layer, 1.6 mm thick                                | 1     |
 | Motor     | (d), M              | NEMA 17 stepper, 1.8 deg, 42×42×23 mm, 21×Ø5 mm shaft                            | 1     |
 | Magnetic encoder | (g)          | AS5600, 12-bit on-axis magnetic rotary position sensor                           | 1     |
 | Magnetic disc | -               | ∅6mm, 2.5mm thick                                                                | 1     |
-| Plastic ball bearings | (h)     | 5x11x4mm MR115                                                                   | 2     |
+| Plastic ball bearings | (h)     | IGUS BB-695-B180-30-ES ∅5x∅13x4mm                                                | 2     |
 | Carbon rod | (i)                | 100 mm long, circular cross-section Ø5 mm × Ø3 mm, stock length 1 m              | 0.1   |
 | Carbon rod | (k)                | 120 mm long, circular cross-section Ø5 mm × Ø3 mm, stock length 1 m              | 0.12  |
-| 3D printed parts | (c),(e),(e1),(j),(l) | PETG print, 49 g filament, print time 5 h 37 min                         | 5     |
+| 3D printed parts | (c),(e),(e1),(j),(l) | PETG print, 49 g filament, print time 6 h 28 min                         | 5     |
 | Motor driver | U1                | 2.5 A bipolar stepper motor driver, DRV8825PWP (A 595-DRV8825PWP)                | 1     |
 | Potentiometer | POT1             | 10 kΩ, CA14                                                                      | 1     |
 | Turning knob | -                 | 5 mm × 18.7 mm, e.g. ACP 14187-NE                                                | 1     |
