@@ -1,10 +1,13 @@
-[[/fig/header.gif|AutomationShield logo and site header.]]
-
+<p align="center">
+<img width="700" height="148" alt="header" src="https://github.com/user-attachments/assets/1c4a0309-165b-4e63-8a8c-799450027057" />
+</p>
 AutomationShield is an open-source hardware and software initiative focused on creating tools for control engineering and mechatronics education.
 
 The core of the project are reference designs of extension modules for the popular Arduino microcontroller prototyping boards, which are implementing feedback control experiments to teach control systems engineering and mechatronics. These hardware extensions—known in the Arduino world as shields—are then in essence experimental systems on a single printed circuit board (PCB). 
 
-[[/fig/AS_Illustration.jpg|AutomationShield devices.]]
+<p align="center">
+<img width="700" height="214" alt="AS_Illustration" src="https://github.com/user-attachments/assets/5014b513-1686-4e31-9b10-3d49b3d3e9b1" />
+</p>
 
 The didactic process for teaching control engineering is often overly focused on theory and lacks practical implementation and hands on experience. In numerous universities the didactic tools and lab equipment for control engineering and mechatronics is simply not available, since a single laboratory tool for feedback control costs in the order of tens of thousands of dollars. Even if the tools are available in the laboratory, students cannot take these home and complete assignments or experiment outside of the academic environment.
 
@@ -13,30 +16,26 @@ Our aim is to design feedback control experimental devices that can fit on an Ar
 # About the Shields
 
 Currently the reference designs of these shields are available:
-* [MagnetoShield](https://github.com/gergelytakacs/AutomationShield/wiki/MagnetoShield)  - a magnetic levitation feedback  experiment
-* [FloatShield](https://github.com/gergelytakacs/AutomationShield/wiki/FloatShield) - a floating ball feedback experiment
-* [HeatShield](https://github.com/gergelytakacs/AutomationShield/wiki/HeatShield)  - a thermal system feedback experiment
-* [MotoShield](https://github.com/gergelytakacs/AutomationShield/wiki/MotoShield-R2) - motor speed and position feedback experiment
-* [OptoShield](https://github.com/gergelytakacs/AutomationShield/wiki/OptoShield) - a low cost optical feedback experiment
-* [LinkShield](https://github.com/gergelytakacs/AutomationShield/wiki/LinkShield) - a rotational link feedback experiment
-* [AeroShield](https://github.com/gergelytakacs/AutomationShield/wiki/AeroShield) - motor speed and angle feedback experiment
-* [BoBShield](https://github.com/gergelytakacs/AutomationShield/wiki/BoBShield) - the classical ball-on-beam (seesaw) control experiment
-* [PressureShield](https://github.com/gergelytakacs/AutomationShield/wiki/BlowShield) - a pressure control experiment
-* [BicopShield](https://github.com/gergelytakacs/AutomationShield/wiki/BicopShield) - a bicopter control experiment
-
-We are in the process of developing new types of shields. We are currently working on a new experimental device to add to this portfolio in the future. Concept devices include
-
-* [TempShield](https://github.com/gergelytakacs/AutomationShield/wiki/TMShield) - a device to teach temperature metrology concepts
-* FurutaShield - a Furuta rotational pendulum shield
-* TugShield - an elastic structural deformation feedback experiment
+* [AeroShield](https://github.com/automationshield/AutomationShield/wiki/AeroShield) - motor speed and angle feedback experiment
+* [MagnetoShield](https://github.com/automationshield/AutomationShield/wiki/MagnetoShield)  - a magnetic levitation feedback  experiment
+* [FloatShield](https://github.com/automationshield/AutomationShield/wiki/FloatShield) - a floating ball feedback experiment
+* [FurutaShield](https://github.com/automationshield/AutomationShield/wiki/FurutaShield) - a rotary inverted pendulum feedback eperiment
+* [BOPShield](https://github.com/automationshield/AutomationShield/wiki/FurutaShield) - a ball-on-plate feedback eperiment
+* [HeatShield](https://github.com/automationshield/AutomationShield/wiki/HeatShield)  - a thermal system feedback experiment
+* [MotoShield](https://github.com/automationshield/AutomationShield/wiki/MotoShield-R2) - motor speed and position feedback experiment
+* [OptoShield](https://github.com/automationshield/AutomationShield/wiki/OptoShield) - a low cost optical feedback experiment
+* [LinkShield](https://github.com/automationshield/AutomationShield/wiki/LinkShield) - a rotational link feedback experiment
+* [BoBShield](https://github.com/automationshield/AutomationShield/wiki/BoBShield) - the classical ball-on-beam (seesaw) control experiment
+* [PressureShield](https://github.com/automationshield/AutomationShield/wiki/BlowShield) - a pressure control experiment
+* [BicopShield](https://github.com/automationshield/AutomationShield/wiki/BicopShield) - a bicopter control experiment
 
 ## Where can I buy an AutomationShield Device?
 
-Unfortunately we lack the infrastructure to manufacture, market and sell the shields en-masse, to individuals, using a online shop and at low price points. We may be able to help to equip a laboratory with custom and hand-made devices, please contact us at [automationshield@automationshield.com](mailto:automationshield@automationshield.com) for more information and a quote. 
+Unfortunately we lack the infrastructure to manufacture, market and sell the shields en-masse, to individuals, using a online shop and at low price points. We may be able to help to equip a laboratory with custom and hand-made devices, please contact us at [automationshield.stuba@gmail.com](mailto:automationshield.stuba@gmail.com) for more information and a quote. 
 
 However, remember this is an open-source hardware project and you are welcome to manufacture your own devices. We only ask you not to sell these commercially and to give credit in references to our work. Here, we include downloadable CAD files for the PCB, a list of required components and in some cases files necessary for 3D printing. A major design goal while making the boards was low-cost, simplicity and universality. We always attempt to exclude exotic mechanical or electrical components. The files necessary to produce the circuit boards are available for download, these can be sent to PCB manufacturing services and made for as low as $5 for 10 pieces. Making the shield itself is a great educational experience too!
 
-You can also find the latest files for PCBs and 3D-printed parts in this [repository](https://github.com/erik1392/AutomationShield-Hardware). There may be newer releases of some shields than those presented in this Wiki.
+You can also find the latest files for PCBs and 3D-printed parts in this [repository](https://github.com/automationshield/AutomationShield-Hardware). There may be newer releases of some shields than those presented in this Wiki.
 
 # About the Library [![Build Status](https://travis-ci.org/gergelytakacs/AutomationShield.svg?branch=master)](https://travis-ci.org/gergelytakacs/AutomationShield) [![CodeFactor](https://www.codefactor.io/repository/github/gergelytakacs/automationshield/badge)](https://www.codefactor.io/repository/github/gergelytakacs/automationshield) [![Codacy Badge](https://api.codacy.com/project/badge/Grade/bae54207cca24ef2929c38b87e279764)](https://app.codacy.com/app/gergelytakacs/AutomationShield?utm_source=github.com&utm_medium=referral&utm_content=gergelytakacs/AutomationShield&utm_campaign=Badge_Grade_Dashboard) [![DOI](https://zenodo.org/badge/126338636.svg)](https://zenodo.org/badge/latestdoi/126338636)
 
@@ -51,55 +50,63 @@ The library currently supports the following AutomationShield hardware in their 
 | AeroShield     | ✅      |       | R3      |
 | MagnetoShield  | ✅      |       | R4      | 
 | FloatShield    | ✅      |       | R4      | 
-| FurutaShield   | ✅      |       | R1      |        
-| BOBShield      | ✅      |       | R2      |  
-| MotoShield     | ✅      |       | R1      |
-| PressureShield | ✅      |       | R2      | 
-| HeatShield     | ✅      |       | R1      | 
-| OptoShield     | ✅      |       | R1      | 
-| BicopShield    | ✅      |       | R1      |
-| LinkShield     | ✅      |       | R1      | 
+| FurutaShield   | ✅      |       | R1      | 
+| BOPShield      | ✅      |       | R1      |         
+| BOBShield²      | ✅      |       | R2      |  
+| MotoShield²     | ✅      |       | R1      |
+| PressureShield² | ✅      |       | R2      | 
+| HeatShield²     | ✅      |       | R1      | 
+| OptoShield²     | ✅      |       | R1      | 
+| BicopShield²    | ✅      |       | R1      |
+| LinkShield²     | ✅      |       | R1      | 
 
 - ¹ Under development
-- ² Not available
+- ² Requires revision
 - ³ Hardware has not been realized yet.
 
 The current status of the library for individual API is as follows:
 
-|                |  Arduino  | MATLAB | Simulink⁵ | Python³ | LabView | Octave | Scilab |
-|----------------|-----------|--------|----------| --------| --------| -------| -------|
-| AeroShield     | ✅        | ✅    | ✅          |||||
-| MagnetoShield  | ✅        | ❌¹   | ✅       |✅      |❌¹⋅²    |❌¹     |❌¹   |
-| FloatShield    | ✅        | ✅¹⋅⁴  | ✅      |||||
-| FurutaShield   | ✅        | ❌    | ✅          |||||
-| BOBShield      | ✅        |        | ✅       |||||
-| MotoShield     | ✅        | ✅¹   |  ✅         |||||
-| PressureShield | ✅        | ✅    | ✅          |||||
-| HeatShield     | ✅        | ✅¹   | ✅          |||||
-| OptoShield     | ✅        | ❌¹   | ✅          |||||
-| BicopShield     | ✅        |     | ✅          |||||
-| LinkShield     | ✅        | ❌¹   |            |||||
+|                | Arduino | MATLAB | Simulink⁵ |STM32| Python | LabView | Octave | Scilab |
+|----------------|---------|--------|-----------|-----|---------|---------|--------|--------|
+| AeroShield     | ✅      | ✅    | ✅        | 🟡   | ✅⁵     |         |        |        |
+| MagnetoShield  | ✅      | ❌¹   | ✅        | 🟡   | ✅³⋅⁵      | ❌¹⋅²   | ❌¹    | ❌¹    |
+| FloatShield    | ✅      | ✅¹⋅⁴ | ✅        |  🟡   |  c⁵       |         |        |        |
+| FurutaShield   | ✅      |       | ✅        | ✅ |         |         |        |        |
+| BOPShield      | ✅      |       | ✅        |  |         |         |        |        |
+| BOBShield      | ✅      |       | ✅        |     |         |         |        |        |
+| MotoShield     | ✅      | ✅¹   | ✅        |     |         |         |        |        |
+| PressureShield | ✅      | ✅    | ✅        |    |        |         |        |        |
+| HeatShield     | ✅      | ✅¹   | ✅        |    |       |         |        |        |
+| OptoShield     | ✅      | ❌¹   | ✅        |    |      |         |        |        |
+| BicopShield    | ✅      |       | ✅         |   |     |         |        |        |
+| LinkShield     | ✅      | ❌¹   |            |   |    |         |        |        |
 
+- 🟡 In progress
 - ❌ Can not be deployed for technical reasons.
 - ¹ Serial communication only, no deployment possible.
 - ² LabView LINX: lower end of loop speed is about 140 Hz (7 ms) for a LED toggle example. Tested with LabView 2020.
-- ³ CyrcuitPython
+- ³ CircuitPython
 - ⁴ Works for FloatShield R1-R3. Currently under development for R4 - it is likely to be implementable.
-- ⁵ An Arduino Mega2560 is recommended for the Simulink API. External mode and data logging is not guaranteed to work on the Arduino Uno for its limited memory.
+- ⁵ Python interface for communication with AutomationShield
+- ⁶ An Arduino Mega2560 is recommended for the Simulink API. External mode and data logging is not guaranteed to work on the Arduino Uno for its limited memory.
+
+<!-- ¹ ² ³ ⁴ ⁵ ⁶ ⁷ ⁸ ⁹ -->
 
 The library implements the following feedback control concepts in real-time hardware examples in at least one of the API for at least one supported prototyping board:
 
 |                | Model¹  | Identification² | PID³ |  LQ⁴  | MPC⁵  | PP⁶  |Kalman⁷ | Luenberger⁸ |
 |----------------|---------|-----------------|------|-------|-------|------|--------|-------------|
+| AeroShield     |✅        |✅             |✅    |✅     |      |       |        |             |
 | MagnetoShield  |✅       |✅              |✅    |✅    |✅    |✅    | ✅     | ✅         |
 | FloatShield    |✅       |✅              |✅    |✅    |✅    |      | ✅     |             |
+| FurutaShield   |✅       |✅              |✅    |✅    |✅    |      | ✅⁹     |             |
+| BOPShield      |✅       |                 |✅    |✅    |       |      |        |             |
 | BOBShield      |✅       |✅              |✅    |✅    |       |      |        |             |
 | LinkShield     |✅       |✅              |✅ᵝ   | ✅    |      |✅     | ✅        |             |
 | MotoShield     |✅       |✅              |✅    |       |      |       |        |             | 
 | PressureShield |          |✅              |✅    |✅    |      |       |        |             |
 | HeatShield     |✅       |✅              |✅    |       |      |       |        |             |
 | OptoShield     |          |✅             |✅    |       |      |       |        |             |
-| AeroShield     |✅        |✅             |✅    |✅     |      |       |        |             |
 | BicopShield     |✅        |✅             |✅    |✅     | ✅     |       | ✅       |             |
 | FurutaShield    |✅        |✅            |       |✅     |✅   |       |✅        |             |             
 | TugShield      |       
@@ -114,6 +121,7 @@ The library implements the following feedback control concepts in real-time hard
 - ⁶ Pole placement
 - ⁷ Kalman filtering
 - ⁸ Luenenberger observer
+- ⁹ Extended kalman filter 
 - ᵝ According to the Positive Position/Velocity Feedback variant
 - ᵞ Contains bugs
 
@@ -121,7 +129,19 @@ The library implements the following feedback control concepts in real-time hard
 
 If you are not familiar with Git, please download the latest release of the library from the [Releases](https://github.com/automationshield/automationshield/releases) section, as the production code download does not include certain dependencies. Search for the `AutomationShield_vX.Y.tar` file in the Assets, where `vX.Y` is the major and minor version number of the release. Do not use the Source Code files in the Assets, since these lack the dependent code as well.
 
-For those who wish to use Git, this repository contains submodules, therefore you should use `git clone --recursive git://github.com/automationshield/automationshield.git` to get these as well. In case you have already cloned the repository, the submodule directories in `src/lib/` may be empty. In this case, you have to initialize it by calling `git submodule update --init --recursive`.
+For those who wish to use Git, this repository contains submodules. Therefore, use:
+
+```bash
+git clone --recursive git://github.com/automationshield/automationshield.git
+```
+
+to clone the repository together with its submodules.
+
+If you have already cloned the repository, the submodule directories in `src/lib/` may be empty. In that case, initialize them by running:
+
+```bash
+git submodule update --init --recursive
+```
 
 ### Arduino IDE Quick Start
 - In case you have cloned the repository in Git, please create a Zip archive, then open the Arduino IDE and read the archive `Tools > Include Library > Add .ZIP Library`.
