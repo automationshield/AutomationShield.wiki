@@ -177,24 +177,21 @@ To make a MagnetoShield either on a PCB or on a breadboard you will need the fol
 |------------------|-----------------|-----------------------------------------------------------------------|-----|
 | —   	           | 3D Print        | 5.7g Ø1.75mm PETG filament, bright green, at 240&deg;C (90&deg;C bed) | 1   |
 | C1,C3            | Capacitor       | 0805, ceramic, 0.1µF                                                  | 2   |
-| (h),C2           | Capacitor       | 0805, tantalum, 10µF                                                  | 1   |
 | —   	           | Enclosure top   | clear acrylic; e.g. h=2 mm, stamped to the outer diameter of the tube | 1   |
 | (m),U4           | Current sensor  | INA149                                                                | 1   |
-| (b),U3           | [DAC](http://sk.farnell.com/nxp/pcf8591t-2-518/adc-single-8bit-11-1ksps-soic/dp/2400442RL?st=PCF8591)             | PCF8591T                                                              | 1   |
+| (b),U3           | DAC             | MCP4725A0T-E/CH                                                       | 1   |
 | (i),D1           | Diode           | DO214AC                                                               | 1   |
-| (j),U2           | [Hall sensor](https://uk.rs-online.com/web/p/hall-effect-sensor-ics/6807119/)     | A1302KUA                                                              | 1   |
+| (j),U2           | Hall sensor     | DRV5055Z4                                                             | 1   |
 | —   	           | Header          | 6×1, female, 2.54mm pitch                                             | 1   |
 | —   	           | Header          | 8×1, female, 2.54 mm pitch                                            | 2   |
 | —   	           | Header          | 10×1, female, 2.54mm pitch                                            | 1   |
-| (q),D2           | LED             | 0805, red                                                             | 1   |
 | —   	           | Magnet          | NdFeB, disc, Ø8mm, h=2mm, N38                                         | 1   |
-| (e),Q2           | MOSFET          | IRF520                                                                | 1   |
 | —   	           | PCB             | 2 layer, FR4, 1.6mm thick                                             | 1   |
 | (o),POT1         | Potentiometer   | 10kΩ                                                                  | 1   |
-| (c),(f),R1,R2,R4 | Resistor        | 10kΩ, 0805                                                            | 3   |
+| (c),(f),R1,R2    | Resistor        | 10kΩ, 0805                                                            | 2   |
 | (n),(p),R6,R9    | Resistor        | 3kΩ, 0805, 0.1%                                                       | 2   |
 | (p),R7           | Resistor        | 1kΩ, 0805, 0.1%                                                       | 1   |
-| (f),R3           | Resistor        | 220Ω, 0805                                                            | 1   |
+| (f),R3           | Resistor        | 4.7kΩ, 0805                                                           | 1   |
 | —   	           | O-Ring          | rubber, M12, h=1mm, e.g. Ø18mm (outer)                                | 1   |
 | —   	           | Screws          | polyamid, M3×8                                                        | 2   |
 | —   	           | Shaft           | ACP CA9MA9005                                                         | 1   |
