@@ -34,7 +34,7 @@ The summary of basic functions and the illustration below should get you started
 
 ![magneto_actsens](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/Magneto_ISO2.png)
 
-The 3D printed parts — the main body, elbow, motor holder and magnet holder — are available for download as print-ready .stl [files](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/Magneto_3D_parts_R4.zip).
+The 3D printed parts — the main body, elbow, motor holder and magnet holder — are available for download as print-ready .stl [files](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/MagnetoShield_3D_parts_R4.zip).
 
 ## <a name="init"/>Initialization and calibration
 The following subsections describe the methods used to access the input and output of the MagnetoShield. Note that before you begin an experiment you must initialize the hardware by calling the
@@ -160,7 +160,7 @@ The schematic representation of the MagnetoShield is shown in the figure below. 
 ![magneto_scheme](https://user-images.githubusercontent.com/18485913/71310211-b2bd0f00-2411-11ea-9b1a-097a5ad89420.png)
 
 ## <a name="circuit"/>Circuit design
-The circuit schematics were designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics for the MagnetoShield from [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/Magneto_electrical_scheme_R4.zip). 
+The circuit schematics were designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. You may download the circuit schematics for the MagnetoShield from [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/MagnetoShield_electrical_scheme_R4.zip). 
 
 ![magneto_circuit](https://raw.githubusercontent.com/AnnaVargova/AutomationShield_wiki/f1865a2263bb88c8286463478744c07264635e71/Scheme.svg)
 
@@ -209,7 +209,7 @@ Note that the total cost of the above components and thus of the entire MagnetoS
 The structure for holding the solenoid was designed in Autodesk Fusion 360 and printed by a Prusa I2 MK3/S 3D printer using PETG filament in 80 minutes time. 
 
 ## <a name="pcb"/>PCB
-The printed circuit board has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer and fits within the customary 100 x 100 mm limit of most board manufacturers. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/Magneto_electrical_scheme_R4.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/MagnetoShield_R4_gerber.zip).
+The printed circuit board has been designed in the Freeware version of the [DIPTrace](https://diptrace.com/) CAD software. The PCB is two-layer and fits within the customary 100 x 100 mm limit of most board manufacturers. The DIPTrace PCB layout and circuit schematics can be downloaded [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/Magnetoshield_electrical_scheme_R4.zip), respectively, while the ready-to-manufacture Gerber files with the NC drilling instructions are available from [here](https://github.com/automationshield/AutomationShield-Hardware/releases/download/MagnetoShield_R4/MagnetoShield_R4_gerber.zip).
 
 ![magneto_pcb](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/PCB_Front.svg)
 ![magneto_pcb2](https://github.com/AnnaVargova/AutomationShield_wiki/blob/master/PCB_Back.svg)
