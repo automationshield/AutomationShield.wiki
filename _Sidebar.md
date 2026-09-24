@@ -16,6 +16,8 @@
 
 ## AutomationShield Online
 * [ASO][aso]
+## Activities
+* [CONTROLCLASH][controlclash]
 ## Publications
 * [Publications][publications]
 * [BiBTeX][bibtex]
