@@ -29,7 +29,7 @@ The 3D printed parts — the levers, motor supports and platform— are availabl
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The software interface of the PlateShield is implemented in C/C++ as part of the open-source AutomationShield Arduino ecosystem. The main functionality of the device is defined in the PlateShield.h header file, which declares the BOPClass class and its associated methods for communication with the hardware components. A global instance of this class, named BOPShield, is also created within the library, providing a simple and intuitive interface for users. After including the header, the system can be simply started by calling the
+The software interface of the PlateShield is implemented in C/C++ as part of the open-source AutomationShield Arduino ecosystem. The main functionality of the device is defined in the PlateShield.h header file, which declares the BOPClass class and its associated methods for communication with the hardware components. A global instance of this class, named PlateShield, is also created within the library, providing a simple and intuitive interface for users. After including the header, the system can be simply started by calling the
 
 `PlateShield.begin();`
 
@@ -71,9 +71,10 @@ For centre balancing, the reference position is defined by the variables `rX` an
 For users who prefer graphical programming, a Simulink interface is also available for the PlateShield. This interface enables the creation of control algorithms using interconnected functional blocks and allows real-time experiments to be performed directly on the physical device. The implementation is based on the [Simulink Support Package for Arduino Hardware](https://www.mathworks.com/matlabcentral/fileexchange/40312-simulink-support-package-for-arduino-hardware), which provides dedicated blocks for communication with the Arduino platform and access to the hardware resources of the PlateShield. 
 
 All necessary functions of the PlateShield are built into separate blocks available for use through the [Simulink Library](https://github.com/user-attachments/files/28471547/BOPShield.zip).
-<img width="500" height="300" alt="library" src="https://github.com/user-attachments/assets/0a28ce83-4eb7-441b-93f1-3b84781aa088" />
 
-The Simulink library for the BOPShield follows the same naming structure as the Arduino API. It contains separate input and output blocks, such as Reference Read, Sensor Read, Actuator Write MotorX, and Actuator Write MotorY. In addition, a complete block named PlateShield is available, representing the whole device in one Simulink block.
+[bop_simulink.pdf](https://github.com/user-attachments/files/33027011/bop_simulink.pdf)
+
+The Simulink library for the PlateShield follows the same naming structure as the Arduino API. It contains separate input and output blocks, such as Reference Read, Sensor Read, Actuator Write MotorX, and Actuator Write MotorY. In addition, a complete block named PlateShield is available, representing the whole device in one Simulink block.
 
 Unlike standard MATLAB scripts, where the Arduino is often controlled from the computer, Simulink generates C/C++ code from the created block diagram. This code is then compiled and uploaded directly to the Arduino microcontroller. As a result, the control algorithm runs directly on the hardware. At the same time, Simulink can keep a connection between the computer and the microcontroller, which makes it possible to change controller parameters during experiments, display measured data, and log results in real time.
 
