@@ -32,7 +32,7 @@ The software interface of the PlateShield is implemented in C/C++ as part of the
 
 `PlateShield.begin();`
 
-The begin() function initializes the basic input and output interface of the BOPShield. It configures the required Arduino pins using the pinMode() function, assigning the correct operating mode to the buttons, potentiometer, and other interface elements. After calling begin(), the PlateShield is prepared for communication with the microcontroller and ready for sensor reading and actuator control.
+The begin() function initializes the basic input and output interface of the PlateShield. It configures the required Arduino pins using the pinMode() function, assigning the correct operating mode to the buttons, potentiometer, and other interface elements. After calling begin(), the PlateShield is prepared for communication with the microcontroller and ready for sensor reading and actuator control.
 After initializing the shield, the calibration procedure is called by
 
 `PlateShield.calibration();`
