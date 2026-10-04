@@ -29,7 +29,7 @@ The 3D printed parts — the levers, motor supports and platform— are availabl
  
 # <a name="api"/>Application programming interface
 ## <a name="io"/>C/C++ API
-The software interface of the PlateShield is implemented in C/C++ as part of the open-source AutomationShield Arduino ecosystem. The main functionality of the device is defined in the PlateShield.h header file, which declares the BOPClass class and its associated methods for communication with the hardware components. A global instance of this class, named PlateShield, is also created within the library, providing a simple and intuitive interface for users. After including the header, the system can be simply started by calling the
+The software interface of the PlateShield is implemented in C/C++ as part of the open-source AutomationShield Arduino ecosystem. The main functionality of the device is defined in the PlateShield.h header file, which declares the PlateClass class and its associated methods for communication with the hardware components. A global instance of this class, named PlateShield, is also created within the library, providing a simple and intuitive interface for users. After including the header, the system can be simply started by calling the
 
 `PlateShield.begin();`
 
