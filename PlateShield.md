@@ -128,10 +128,10 @@ $$
 # <a name="hardware"/>Detailed hardware description
 The PlateShield is an open-source educational mechatronics platform developed as part of the AutomationShield project. All design files, including the PCB layouts, 3D-printable mechanical components, source code, and documentation, are freely available. Users are encouraged to build their own devices, modify the design, and adapt it to their specific educational or research needs.
 
-As with all open-source projects, contributions and improvements from the community are welcome. Any modifications, optimizations, or additional features developed by users may help improve future versions of the BOPShield and expand its capabilities for education, experimentation, and control engineering research.
+As with all open-source projects, contributions and improvements from the community are welcome. Any modifications, optimizations, or additional features developed by users may help improve future versions of the PlateShield and expand its capabilities for education, experimentation, and control engineering research.
 ## <a name="circuit"/>Circuit design
 The electrical schematic of the PlateShield was designed using the free version of the [DIPTrace](https://diptrace.com/). 
-The central component of the system is the resistive touchscreen. Since the touchscreen is equipped with a flexible flat cable (FFC), two connectors are used to interface it with the Arduino-based control system. A Molex connector is first used to adapt the touchscreen ribbon cable to a small adapter board. The signals are then routed through a JST connector, which converts them into individual wires that can be conveniently connected to the BOPShield PCB.
+The central component of the system is the resistive touchscreen. Since the touchscreen is equipped with a flexible flat cable (FFC), two connectors are used to interface it with the Arduino-based control system. A Molex connector is first used to adapt the touchscreen ribbon cable to a small adapter board. The signals are then routed through a JST connector, which converts them into individual wires that can be conveniently connected to the PlateShield PCB.
 
 The system is actuated by two servomotors connected directly to the output pins of the control board. To improve electrical stability and suppress voltage fluctuations caused by rapid current changes during motor movement, decoupling capacitors are connected in parallel with the servomotor power supply lines.
 
