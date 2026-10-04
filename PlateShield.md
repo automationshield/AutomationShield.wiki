@@ -103,7 +103,7 @@ $$
 $$
 
 where $x$ represents the position of the ball along one of the platform axes, $m$ is the mass of the ball, $g$ is the gravitational acceleration, and $\alpha$ denotes the inclination angle of the platform.
-By adapting the model to the mechanical structure of the BOPShield, separate equations describing the motion of the ball along the $x$ and $y$ axes can be obtained:
+By adapting the model to the mechanical structure of the PlateShield, separate equations describing the motion of the ball along the $x$ and $y$ axes can be obtained:
 
 $$
 \ddot{x}=-\frac{5g\pi}{7k_x\cdot180}\theta_x,
