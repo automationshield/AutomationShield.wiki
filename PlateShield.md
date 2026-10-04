@@ -21,6 +21,7 @@ The PlateShield is based on an Arduino development board. The device itself is b
 The position of the ball is measured using a four-wire resistive touchscreen mounted on the top surface of the platform. A custom adapter PCB is used to interface the touchscreen connector with the main control board. Additional user interface elements, including push-buttons, a potentiometer, and status LED, are integrated into the device to enable user interaction and configuration of operating modes.
 
 The entire assembly is supported by a set of 3D-printed mechanical components designed specifically for the device. The PlateShield represents a MIMO (Multiple-Input Multiple-Output) system, where the objective is to control the two-dimensional position of a ball rolling on the platform by adjusting its inclination along both axes. The user may select one of several predefined reference trajectories, such as center point stabilization, circular or oval motion. The device serves as a practical educational platform for the implementation and testing of various control algorithms, including PID and state-space-based controllers.
+
 <img width="500" height="500" alt="model" src="https://github.com/user-attachments/assets/01316d54-bc77-4c5c-9707-8bba19986368" />
 
 The 3D printed parts — the levers, motor supports and platform— are available for download as print-ready .stl [files](https://github.com/user-attachments/files/28470932/Details.zip).
